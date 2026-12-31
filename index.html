@@ -1,0 +1,961 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1cc29f">
+<title>Splitwise Research Studio</title>
+<style>
+:root{--ink:#172d29;--muted:#526760;--green:#17664f;--lime:#c8ef93;--paper:#f3f6f2;--line:#dce5dd;--white:#fff;--soft:#e8f3e9;--warn:#85500c;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:wait}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #368b73;outline-offset:3px}h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,4.6vw,58px);line-height:1.08;letter-spacing:-.055em;font-weight:650}h2{font-size:25px;letter-spacing:-.035em;line-height:1.2}h3{font-size:17px;letter-spacing:-.02em}small,.muted{color:var(--muted)}.shell{max-width:1360px;margin:auto;padding:0 32px}.top{background:#102e29;color:#fff;border-bottom:1px solid #284b42}.top .shell{display:flex;align-items:center;justify-content:space-between;min-height:76px;gap:16px}.brand{display:flex;align-items:center;gap:12px;font-weight:650;letter-spacing:-.025em;font-size:20px}.mark{width:38px;height:38px;border-radius:12px;background:var(--lime);display:grid;place-items:center;color:#14372e}.mark svg{width:25px;height:25px}.tag{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:750}.top .tag{color:#c0d9ce}.nav{background:white;border-bottom:1px solid var(--line)}.nav .shell{display:flex;gap:22px;overflow:auto}.nav button{white-space:nowrap;background:none;border:0;border-bottom:3px solid transparent;padding:16px 2px;color:var(--muted);font-weight:600}.nav button[aria-selected=true]{border-color:var(--green);color:var(--green)}main.shell{padding-top:28px;padding-bottom:42px}.panel.grid>*{min-width:0}.tablewrap{overflow:auto}.judge{font-size:16px}.status{white-space:pre-line}.tablewrap th{background:#e8f3e9;color:#172d29}#opportunity-grid{margin:15px 0}.bar-row .num{white-space:nowrap}.journey span{display:block}.bar-row{min-width:0}@media(max-width:390px){.bar-row{font-size:13px;gap:5px;grid-template-columns:minmax(82px,1fr) minmax(22px,.8fr) auto}}[hidden]{display:none!important}.hero{position:relative;overflow:hidden;background:#163d33;color:white;border-radius:24px;padding:clamp(25px,4vw,52px);min-height:236px;display:flex;align-items:center}.hero .copy{position:relative;z-index:1;max-width:690px}.hero .tag{color:var(--lime);margin-bottom:15px}.hero p{color:#d3e6dc;max-width:590px;margin-top:15px;font-size:16px}.hero-art{position:absolute;right:-45px;top:-48px;width:330px;height:330px;opacity:.52;pointer-events:none;background:repeating-radial-gradient(ellipse at center,transparent 0 15px,#5c8b70 16px 17px,transparent 18px 26px);transform:rotate(-22deg)}.hero .pill{display:inline-block;margin-top:18px;color:#d4eadc;border:1px solid #658777;border-radius:40px;padding:5px 11px;font-size:12px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0 24px}.card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:22px;min-width:0;box-shadow:0 2px 5px #233e2a06}.stat{padding:18px 20px}.stat .value{font-size:clamp(27px,3vw,39px);font-weight:660;letter-spacing:-.06em;line-height:1.15;margin:8px 0 3px;font-variant-numeric:tabular-nums}.stat .label{font-size:13px;font-weight:650;color:var(--muted)}.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px}.cardhead{display:flex;justify-content:space-between;align-items:start;gap:12px;margin-bottom:18px}.cardhead p{margin-top:4px;color:var(--muted);font-size:13px}.bar-row{display:grid;grid-template-columns:110px minmax(30px,1fr) 55px;gap:10px;align-items:center;margin:13px 0;font-size:13px}.track{height:10px;background:#e8eee8;border-radius:20px;overflow:hidden}.fill{height:100%;border-radius:20px;background:#358468}.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:650}.notice{background:var(--soft);border:1px solid #c9decc;border-radius:13px;padding:14px 16px;color:#345445;font-size:14px}.notice.warn{background:#fff4df;border-color:#ebd6ab;color:#70480b}.pipeline{list-style:none;padding:0;margin:0;display:grid;gap:10px}.pipeline li{display:flex;gap:12px;align-items:start}.step{display:grid;place-items:center;flex:0 0 30px;height:30px;border-radius:10px;background:var(--soft);color:var(--green);font-weight:700}.pipeline b{display:block}.pipeline p{font-size:13px;color:var(--muted)}.section-title{margin:24px 0 12px}.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}.btn{border:1px solid var(--green);background:var(--green);color:white;border-radius:10px;padding:10px 16px;font-weight:650}.btn.secondary{background:white;color:var(--green);border-color:var(--line)}.field{display:grid;gap:6px;margin:12px 0;font-weight:600}.field input,.field textarea,.field select{border:1px solid #c7d5ca;background:white;color:var(--ink);border-radius:10px;padding:10px 12px;width:100%;font-weight:400}.field textarea{resize:vertical;min-height:130px}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px;margin-top:12px}table{border-collapse:collapse;width:100%;font-size:13px;text-align:left}th,td{padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#eaf1e9;font-weight:700;white-space:nowrap}tr:last-child td{border-bottom:0}td{overflow-wrap:anywhere}td.text{min-width:230px;max-width:540px}.chip{display:inline-block;border-radius:30px;padding:3px 9px;background:var(--soft);color:#23583f;font-size:12px;font-weight:650}.filters{display:grid;grid-template-columns:1fr 160px;gap:12px}.empty{padding:24px 12px;color:var(--muted);text-align:center}.foot{border-top:1px solid var(--line);padding-top:18px;margin-top:28px;color:var(--muted);font-size:12px}.status{margin-top:12px;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted)}.status.error{color:#a02c22}.subgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.panel-intro{margin-bottom:18px}.panel-intro p{color:var(--muted);margin-top:5px}.labelrow{display:flex;justify-content:space-between;gap:8px;align-items:center}.result-block{margin-top:16px}.progress{height:9px;border-radius:10px;background:var(--line);overflow:hidden;margin-top:10px}.progress div{height:100%;background:var(--green);width:0}.sr{position:absolute;clip:rect(0,0,0,0);width:1px;height:1px;overflow:hidden}
+@media(max-width:800px){.shell{padding-left:18px;padding-right:18px}.stats{grid-template-columns:repeat(2,1fr)}.grid,.subgrid{grid-template-columns:1fr}.hero-art{opacity:.2}.top .tag{display:none}.nav .shell{gap:18px}.card{padding:17px}}
+@media(max-width:480px){.filters{grid-template-columns:1fr}.bar-row{grid-template-columns:85px 1fr 44px}.stat{padding:14px}.hero{border-radius:16px}.top .shell{min-height:60px}.brand{font-size:17px}}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.bar-row{grid-template-columns:minmax(90px,1fr) minmax(32px,1fr) 42px}.shell{padding-left:12px;padding-right:12px}.card{padding:14px}.nav .shell{gap:14px}.tablewrap{max-width:100%} .hero{min-height:0}}
+.journey{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px}.journey>div{padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--soft);overflow-wrap:anywhere}.journey b,.journey small{display:block}
+@media(max-width:600px){.journey{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.judge{min-width:135px;max-width:100%;border:1px solid var(--line);border-radius:8px;padding:8px;background:white;color:var(--ink)}summary{cursor:pointer}
+html{scroll-behavior:auto} .notice,.card,button,small,.status,.field{overflow-wrap:anywhere}input,select,textarea{max-width:100%;min-width:0}button{min-height:44px}.labelrow input{width:21px!important;height:21px;flex:none}.card h2{font-size:21px;line-height:1.28}.card h3{font-size:17px;margin:13px 0 5px}.card p+p{margin-top:8px}.card details{margin-top:12px}.card summary{padding:7px 0;font-weight:600}.tablewrap{max-height:540px}.tablewrap th{position:sticky;top:0;z-index:1}.tablewrap td{min-width:96px;max-width:360px}.tablewrap td:first-child{min-width:140px}.tablewrap th{white-space:normal;min-width:80px}.tablewrap td.long{min-width:210px}.stats{font-variant-numeric:tabular-nums}.shelf{margin-top:18px}.sep{padding:16px 0;border-bottom:1px solid var(--line)}.sep:last-child{border-bottom:0}.sep>p{margin:6px 0}.numbers{font-variant-numeric:tabular-nums}.tagline{font-size:14px;color:var(--muted)}.bar-row{grid-template-columns:minmax(116px,1fr) minmax(38px,1.4fr) minmax(52px,auto);font-size:14px}.subgrid,.filters,.grid{min-width:0}.field{min-width:0}.notice a{color:var(--green)}.warn-text{color:#80500b}.tag small{color:inherit}.field textarea.judge{min-height:74px}.stack{margin:8px 0}.stack>summary{display:flex;justify-content:space-between;gap:10px}.stack>summary:after{content:'+'}.stack[open]>summary:after{content:'−'}.chip{margin-right:5px}.progress{margin-top:15px}.pill{line-height:1.5}.tabline{display:flex;gap:14px;flex-wrap:wrap}.tabline .field{flex:1 1 190px}.stack code{word-break:break-all}.stat .value{font-size:clamp(24px,3vw,36px)}.status:empty{display:none}.no-data{padding-top:12px;color:var(--muted)}#funnel{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}.facts{display:grid;grid-template-columns:minmax(120px,1fr) minmax(150px,3fr);gap:8px;margin:12px 0}.facts dt{font-weight:600}.facts dd{margin:0}.muted{color:#475f57}.hero .tag{letter-spacing:.08em}.hero{min-height:0}.hero h1{font-size:clamp(31px,4vw,49px)}.btn:disabled{cursor:default}.field input,.field textarea,.field select{font-size:16px}.field input[type=checkbox]{width:auto}.check{display:flex;align-items:center;gap:8px;margin-top:12px}.check input{width:20px;height:20px;flex-shrink:0}
+@media(max-width:600px){.tablewrap{max-height:410px}#funnel{grid-template-columns:repeat(2,minmax(0,1fr))}.facts{display:block}.facts dd{margin:0 0 8px}.bar-row{grid-template-columns:minmax(90px,1fr) minmax(25px,1fr) auto}.hero{padding:20px}.card h2{font-size:19px}.stats{gap:9px}.btn{font-size:15px}.shell{padding-left:12px;padding-right:12px}.card .field{margin:10px 0}.stat{padding:12px}.tagline{font-size:14px}.tablewrap table{font-size:14px}.nav button{font-size:14px}.hero p{font-size:15px}.cardhead{flex-wrap:wrap}.tablewrap td,.tablewrap th{padding:9px}.field input[type=file]{font-size:14px}.stat small{font-size:13px}}
+.grid>*{min-width:0}.tablewrap{overflow:auto}.judge{font-size:16px}.status{white-space:pre-line}.tablewrap th{background:#e8f3e9;color:#172d29}#opportunity-grid{margin:15px 0}.bar-row .num{white-space:nowrap}.journey span{display:block}.bar-row{min-width:0}@media(max-width:390px){.bar-row{font-size:13px;gap:5px;grid-template-columns:minmax(82px,1fr) minmax(22px,.8fr) auto}}[hidden]{display:none!important}
+#opening .hero{min-height:clamp(390px,63vh,670px)}
+#opening .hero .copy{max-width:720px}
+#opening h1{max-width:660px;font-size:clamp(37px,5.5vw,70px)}
+#opening .hero p{max-width:510px;line-height:1.65}
+#opening .hero-art{width:clamp(340px,47vw,670px);height:clamp(340px,47vw,670px);right:-8%;top:50%;transform:translateY(-50%) rotate(-22deg);opacity:.54}
+#findings{margin-top:27px;background:var(--lime);border-color:var(--lime);color:#163d33;padding:12px 20px;display:flex;align-items:center;gap:22px}
+#findings:hover{background:white;border-color:white}
+#findings:focus-visible{outline-color:white}
+#findings span{font-size:22px;line-height:1}
+.answer-heading,.answer-top,.part-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.answer-heading{margin-bottom:16px}.answer-heading h2{font-size:clamp(26px,3.2vw,38px);margin:5px 0 0}
+.answer-heading h2:focus{outline:none}.answer-heading .tag,.answer-top .tag{color:var(--green)}
+.answer-heading .field{margin:0;min-width:224px;font-size:14px}
+.answer-method{margin-top:16px;border-top:1px solid var(--line);padding-top:15px;gap:26px}
+.answer-method>*{min-width:0}
+.answer-grid{margin-top:18px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.answer-top{flex-wrap:wrap}.answer-card{overflow-wrap:anywhere}
+.answer-card h3{font-size:clamp(19px,1.7vw,23px);line-height:1.27;letter-spacing:-.034em;margin:15px 0 9px}
+.answer-card .evidence-count{font-size:14px;color:var(--muted);margin-bottom:12px}
+.evidence-count strong{font-variant-numeric:tabular-nums;color:var(--ink);font-size:18px;margin-right:4px}
+.answer-part{border-top:1px solid var(--line);padding:10px 0}
+.part-head{font-size:14px}.part-head strong{white-space:nowrap;font-variant-numeric:tabular-nums}
+.answer-part details{margin:4px 0 0}.answer-part summary{font-size:13px;color:var(--green);padding:4px 0}
+.answer-card .chip[data-level="0"]{color:#495b58;background:#edf1f0}
+.answer-card .chip[data-level="1"]{color:#7a4809;background:#fff3da}
+.answer-card .chip[data-level="3"]{color:#fff;background:var(--green)}
+.answer-card .tagline{font-size:13px;line-height:1.55}.sources-line{border-top:1px solid var(--line);padding-top:11px}
+.answer-tags{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0}
+.answer-quote,.lead-quote{padding:9px 13px;border-left:3px solid #4a806d;background:#f4f8f5;margin:6px 0 9px;font-size:14px;color:#23463c}
+.answer-card blockquote{margin:3px 0;white-space:pre-wrap}
+.lead-quote blockquote{font-size:16px;line-height:1.48}
+#sample-method{margin-bottom:18px}.nav .shell button{flex:none}
+@media(max-width:800px){.answer-grid{grid-template-columns:minmax(0,1fr)}.answer-heading{display:block}.answer-heading .field{margin-top:12px}.answer-method{grid-template-columns:minmax(0,1fr);gap:16px}
+#opening .hero-art{right:-210px;top:15%;opacity:.26}#opening .hero{min-height:clamp(400px,69vh,630px)}
+.answer-card .answer-top{gap:6px}.answer-card .confidence{font-size:11px}.answer-heading select{font-size:16px}
+}
+
+@media(min-width:801px){.answer-method .tablewrap{max-width:100%}}
+
+
+/* Keep adjacent controls legible on older browsers without flex spacing. */
+.nav .shell,.brand,#findings{gap:0}.mark{margin-right:12px}
+.nav .shell button+button{margin-left:22px}#findings span{margin-left:19px}
+.nav .shell{scrollbar-width:thin}
+.answer-top .tag{margin-right:6px}
+.answer-grid .chip{max-width:100%;overflow-wrap:anywhere}
+.answer-grid .lead-quote small{font-variant-numeric:tabular-nums}
+.answer-card .claim{font-weight:620;font-size:15px;margin:8px 0}
+@media(max-width:600px){
+.nav .shell button+button{margin-left:16px}.nav button{padding-block:10px;font-size:14px}
+.answer-method{gap:9px}.answer-method details{margin-top:4px}
+.answer-method p,.answer-method .tagline,#answer-context{font-size:13px}
+.answer-method summary{padding:5px 0;font-size:14px}
+#answer-status{font-size:13px;padding:10px 12px}.answer-heading .field{font-size:13px;gap:3px}
+}
+
+/* Splitwise-inspired mint, with dark text for accessible contrast. */
+:root {
+  --ink:#373b3f;
+  --muted:#52595f;
+  --green:#087b67;
+  --lime:#1cc29f;
+  --paper:#f6f8f7;
+  --line:#d7e7e1;
+  --soft:#e7f8f2;
+}
+.top{background:#1cc29f;color:#173b35;border-color:#78d8c1}
+.top .tag{color:#173b35}
+.mark{background:#d4f6eb;color:#126b5a}
+.hero{background:#e3f8f0;color:#373b3f;border:1px solid #c9ede0}
+.hero .tag{color:#087b67}
+.hero p{color:#425b55}
+.hero-art{background:repeating-radial-gradient(ellipse at center,transparent 0 15px,#64bfa5 16px 17px,transparent 18px 26px);opacity:.38}
+.hero .pill{color:#245c4f;border-color:#8ac9b6}
+#findings{background:#1cc29f;border-color:#1cc29f;color:#173b35}
+#findings:hover{background:#19b696;border-color:#19b696}
+#findings:focus-visible{outline-color:#075e50}
+.btn:not(.secondary){background:#1cc29f;border-color:#1cc29f;color:#173b35}
+.btn:not(.secondary):hover{background:#19b696;border-color:#19b696}
+.btn.secondary{color:#087b67}
+.nav button[aria-selected=true]{border-color:#1cc29f;color:#08705e}
+.fill,.progress div{background:#1cc29f}
+.tablewrap th{background:#e7f8f2;color:#373b3f}
+.notice{background:#e7f8f2;border-color:#b7e8d8;color:#284c42}
+.answer-card .chip[data-level="3"]{color:#173b35;background:#a7ebd7}
+.answer-quote,.lead-quote{border-color:#1cc29f;background:#effaf5;color:#294a42}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline-color:#08705e}
+@media(max-width:800px){.hero-art{opacity:.2}#opening .hero-art{opacity:.18}}
+</style>
+</head>
+<body>
+<header class="top"><div class="shell"><div class="brand"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M3 8h13l-3-3m3 3-3 3M21 16H8l3-3m-3 3 3 3"/></svg></span>Splitwise Research Studio</div><span class="tag">Growth research · Public feedback</span></div></header>
+<nav class="nav" id="workspace-nav" hidden aria-label="Research workspace"><div class="shell" role="tablist">
+<button role="tab" aria-selected="false" data-tab="answers">Answers</button>
+<button role="tab" aria-selected="false" data-tab="overview">Overview</button>
+<button role="tab" aria-selected="false" data-tab="explore">Explore data</button>
+<button role="tab" aria-selected="false" data-tab="lab">Classification lab</button>
+<button role="tab" aria-selected="false" data-tab="validation">Validation</button>
+<button role="tab" aria-selected="false" data-tab="runs">Run dataset</button>
+</div></nav>
+<main class="shell">
+<section class="panel" id="opening" aria-label="Research introduction">
+<div class="hero"><div class="hero-art" aria-hidden="true"></div><div class="copy"><div class="tag">Shared expenses · Discovery engine v5.2</div>
+<h1>Why do shared expenses stay open?</h1><p>A bill settles on time when everyone has paid within seven days of adding it. Payments outside the app count when recorded.</p>
+<button class="btn" id="findings" data-go="answers">View findings <span aria-hidden="true">→</span></button>
+</div></div></section>
+<section class="panel" id="answers" role="tabpanel" hidden>
+<div class="answer-heading"><div><div class="tag">Shared expenses · Seven-day settlement</div><h2 tabindex="-1" id="answers-title">What the feedback tells us</h2></div>
+<label class="field">Show evidence from<select id="answers-scope"><option value="all">All saved results</option><option value="sample">Fixed sample only</option></select></label></div>
+<div class="card">
+<p class="notice" id="answer-status" role="status">Loading saved feedback…</p><p id="answer-context" class="tagline">No AI requests are made when you open this page.</p>
+<div class="subgrid answer-method">
+<div id="sample-description"></div>
+<div><p><b>When does a payment count as late?</b></p><p class="tagline">Any share unpaid after day seven counts as a miss. Start from when the bill was added. A late record alone does not prove late payment.</p>
+<details><summary>How we set confidence</summary><p class="tagline" id="confidence-rule"></p>
+<p class="tagline">The weakest required part sets the card level. For each group comparison we require two qualifying groups. For repeated needs we use the strongest repeated phrase. Source variety and evidence counts describe coverage. They cannot prove a cause, an accuracy score or a settlement rate.</p>
+<p class="tagline">The cards use only exact excerpts. Method, group and first-payer labels also need a matching phrase in the text. The excerpts may miss other languages or wording. Check the IDs in Explore data before citing any statement.</p></details></div>
+</div></div>
+<div class="grid answer-grid" id="answer-grid"></div>
+</section>
+<section class="panel" id="overview" role="tabpanel" hidden>
+<div class="panel-intro"><h2>Research overview</h2><p>All sources and saved results. The sample view on Answers does not filter these totals.</p></div>
+<div class="card shelf"><p id="overview-status" class="notice" role="status">Loading the public data…</p>
+<p id="duplicate-summary" class="tagline"></p><details><summary>Which comments count?</summary>
+<p>We ignore case and extra spaces and count each repeated text once. We keep its first source in Input. Identical words can come from different people. Inspect research rows in Explore data and reserved text in your private workbook.</p>
+<p>Test items and any copies stay out of the research counts. A short comment is a quality flag, never a reason to assume a delay.</p><p id="date-audit"></p></details></div>
+<div class="stats">
+<div class="card stat"><div class="label">Collected items</div><div class="value" id="stat-total">—</div><small>Across all sources</small></div>
+<div class="card stat"><div class="label">Analysed</div><div class="value" id="stat-labelled">—</div><small>Unique comments</small></div>
+<div class="card stat"><div class="label">First-hand accounts</div><div class="value" id="stat-own">—</div><small>From labelled items</small></div>
+<div class="card stat"><div class="label">Payment reasons</div><div class="value" id="stat-why">—</div><small>With an exact excerpt</small></div>
+</div>
+<div class="card" style="margin-bottom:18px"><div class="cardhead"><div><h2>Evidence funnel</h2><p>Each step counts comments. The settlement rate requires expense data.</p></div></div><div id="funnel" class="stats" style="margin:0"></div></div>
+<div class="grid">
+<article class="card"><div class="cardhead"><div><h2>Reported payment delays</h2><p>First-hand reports with a reason. Timing may be unknown.</p></div></div><div id="reasons" class="empty">Loading results…</div></article>
+<article class="card"><div class="cardhead"><div><h2>Source coverage</h2><p>All rows, including reserved IDs by source</p></div></div><div id="sources" class="empty">Loading sources…</div></article>
+</div>
+<div class="grid" style="margin-top:18px">
+<article class="card"><h2>What happened by day seven?</h2><p class="tagline">The clock starts when a bill is added. One unpaid share keeps the expense open. Counts describe first-hand comments.</p><div id="timing"></div></article>
+<article class="card"><h2>When money and records differ</h2><div id="records"></div><p class="tagline">Paying outside the app and marking it paid are separate events. A stale balance alone cannot prove an unpaid share.</p></article></div>
+<div class="card shelf"><h2>Topics by source</h2><p class="tagline">Each cell shows comments in the topic out of all analysed comments in that column. Topics include praise, pricing and unrelated issues.</p><details><summary>See source counts at each step</summary><p class="tagline">Each distinct text is assigned to its first source in the workbook. Pending excludes failed requests.</p><div id="counts-by-source"></div></details><div id="topics"></div><details><summary>Recording status by source</summary><p>Each base includes all first-hand accounts in that source.</p><div id="gaps-by-source"></div></details></div>
+<div class="card" style="margin-top:18px"><h2>Compare reported delay reasons</h2><p class="muted">Each column uses all first-hand shared-money accounts in that group, including those with no stated delay. The total includes all sources. A dash means there are no accounts in that column.</p>
+<label class="field">Compare by<select id="cross-by"><option value="source">Source</option><option value="group_type">Group type</option><option value="settle_method">Payment method</option><option value="role">Writer’s role</option><option value="status">Payment timing</option></select></label><div id="cross-table"></div></div>
+<div class="card shelf"><h2>What people described</h2><p class="tagline">Coverage shows how many first-hand accounts state each detail. Expand a row to inspect the exact words. A missing detail stays Unknown.</p><div id="details"></div></div>
+<div class="grid" style="margin-top:18px"><article class="card"><h2>Topics by rating</h2><p class="muted">Compare 1–2 and 4–5 star reviews. Unrated items and 3-star reviews are excluded.</p><div id="rating-table"></div></article>
+<article class="card"><h2>Evidence by delay reason</h2><p class="muted">An exact text match confirms the wording. Check whether it supports the reason.</p><div id="quotes"></div></article></div>
+<div class="card" style="margin-top:18px"><h2>Opportunity comparison</h2><p class="muted">The first columns show evidence. The last four columns are your judgments. Expand a reason below to change them. Your decisions stay editable in this browser. Export a copy before clearing browser storage. Keep payment and record issues separate.</p><p class="notice warn">The product cannot send automated reminders or nudges to debtors, offer rewards or use gamification, or change payments or UPI.</p><div id="opportunity-grid"></div><div id="opportunities"></div><button class="btn secondary" id="export-notes" style="margin-top:12px">Download research notes</button> <button class="btn secondary" id="evidence-export">Download private evidence log</button><p class="tagline">The log contains local evaluation results, decisions, counts and limitations. Keep it outside Git and remove personal details before sharing.</p></div>
+<div class="card" style="margin-top:18px"><h2>Expense journey</h2><p class="muted">Counts of manually checked comments with an exact supporting quote. Unknown means no confirmed annotation yet.</p><div id="journey" class="journey"></div>
+<details style="margin-top:14px"><summary>Add a manual evidence note</summary><label class="field">Item ID<input id="note-id" placeholder="Source item ID"></label><label class="field">Stage<select id="note-stage"><option>Added</option><option>Checked</option><option>Agreed</option><option>Paid</option><option>Recorded</option></select></label><label class="field">Exact quote from that item<textarea id="note-quote" maxlength="300"></textarea></label><button class="btn" id="save-note">Save checked evidence</button><p id="note-status" class="status" role="status"></p><div id="manual-notes"></div></details></div>
+<div class="card shelf"><h2>How it works and its limits</h2>
+<p>We start from a saved public feedback workbook. The engine excludes the test sets, counts repeated text once and sends eligible comments to Gemini in batches. The server checks allowed categories and looks for the quoted words in the original.</p>
+<p>Only first-hand accounts with a stated repayment reason and a matching excerpt enter the payment comparison. Open bills without enough timing evidence stay separate. The business metric needs a full seven-day observation window for each bill and a final payment time. Public comments cannot supply that rate.</p>
+<p class="notice warn">Quiet settlements rarely produce posts. Compare high and low ratings, then interview quick and slow groups about one recent expense. Ask when it was added, when the last person paid and when it was recorded. Keep survey and interview counts separate. Missing comments never count as successes.</p>
+<p>The research rows do not confirm source URLs, collection permissions or residence. The full dataset cannot be described as India-only. Review dates are posting dates. Relative dates stay unavailable. Labels can be wrong.</p>
+<div class="actions"><button class="btn secondary" data-go="explore">Inspect feedback</button><button class="btn" data-go="lab">Try classification</button></div></div>
+</section>
+<section class="panel" id="explore" role="tabpanel" hidden>
+<div class="panel-intro"><h2>Explore feedback</h2><p>Search the original rows. Repeats keep their source IDs. The 40 former test texts stay private. Both current tests use separate sources. This page keeps only their IDs, source metadata and comparison fingerprints.</p></div>
+<div class="card"><div class="filters"><label class="field">Search text or ID<input id="search" placeholder="Search comments…"></label><label class="field">Source<select id="source-filter"><option value="">All sources</option></select></label></div>
+<label class="field">Show<select id="subset"><option value="all">All rows, including reserved IDs</option><option value="pending">Pending analysis</option><option value="failed">Failed</option><option value="held">Reserved</option><option value="short">Three words or fewer</option><option value="duplicate">Repeated texts</option><option value="ready">Analysed comments</option><option value="delay">Payment delay with a reason</option><option value="records">Paid but not recorded</option><option value="late">Missed the seven-day deadline</option></select></label><div id="explore-count" class="muted"></div><div id="explore-table"></div><div class="actions"><button class="btn secondary" id="prev">Previous</button><button class="btn secondary" id="next">Next</button><span id="page-info" class="muted"></span></div></div>
+</section>
+<section class="panel" id="lab" role="tabpanel" hidden>
+<div class="panel-intro"><h2>Classification lab</h2><p>Test the prompt on up to five comments in English, Hindi or Hinglish.</p></div>
+<div class="card"><label class="field">Comments, one per line<textarea id="try" maxlength="15004" placeholder="Paste comments here. Remove names and payment details."></textarea></label><div class="notice">Text is sent to the configured AI provider for classification. Do not include personal or payment information.</div>
+<div class="actions"><button class="btn" id="analyse">Analyse comments</button></div><div id="try-status" class="status" role="status"></div><div id="tried" class="result-block"></div></div>
+</section>
+<section class="panel" id="validation" role="tabpanel" hidden>
+<div class="panel-intro"><h2>Check your labels</h2><p>Review the workbook locally first. A check uses no AI and sends no file to a server.</p></div>
+<div class="card"><h2>1. Check the workbook</h2>
+<p>Select the v5.2 Excel workbook. Check Tuning first. BR01 to BR20 contain model drafts for practice. Their results are separate from the independent test.</p><p>On Blind, label F01 to F20 in D to G by hand. Use only the comment text. Save a dated copy before comparing. The reference answers and notes stay on this device.</p>
+<label class="field">Excel or CSV file<input type="file" id="csv-file" accept=".xlsx,.csv,text/csv"></label>
+<label class="field">Test set<select id="test-kind"><option>Tuning</option><option>Blind</option></select></label>
+<button class="btn secondary" id="audit-file">Check file locally</button><div id="audit-status" class="status" role="status"></div></div>
+<div class="card shelf"><h2>2. Compare with Gemini</h2><p>Only the selected set’s IDs and text go to Gemini when you run the comparison. Your answers stay here. Five items per call. Agreement is reported separately for each of the four fields.</p>
+<label class="field">How were the reference labels created?<select id="label-origin"><option value="">Choose a label source</option><option>Independent human labels</option><option>AI-assisted review</option></select></label>
+<p class="tagline">If the reviewer saw suggested answers, select AI-assisted review. Blind requires a reviewer who has never seen the suggestions. A different browser can bypass the local completion check.</p>
+<div class="notice"><strong>Before Blind</strong><p>Complete Tuning with a fixed Gemini model, review the differences, then freeze the settings in this browser. Changing the prompt or model requires new Tuning.</p><button type="button" class="btn secondary" id="freeze-engine">Freeze reviewed Tuning</button><div id="freeze-status" role="status" class="status"></div></div>
+<label class="check" id="blind-confirm"  hidden><input type="checkbox" id="frozen">The reviewer worked independently, without suggested answers. I will run Blind once.</label>
+<div class="actions"><button class="btn" id="validate" disabled>Run comparison</button><button class="btn secondary" id="export-eval" disabled>Download evaluation</button><button class="btn secondary" id="export-paste" disabled>Download Excel columns H to K</button></div>
+<p class="tagline">Only paste predictions into H2 to K21 of the full engine workbook, on the matching tab. Keep the separate reviewer file unchanged. Invalid replies count as misses. Keep the JSON for your evidence log. Save these private downloads outside Git.</p><div class="status" id="validation-status" role="status"></div><div id="eval"></div></div>
+<div class="card shelf"><h2>3. Document decisions</h2><p>For the evidence log, save two or three genuine corrections and the reason for each. Only change the prompt using Tuning. Keep Blind for final reporting.</p><div id="review-box"></div></div>
+</section>
+<section class="panel" id="runs" role="tabpanel" hidden>
+<div class="panel-intro"><h2>Dataset run</h2><p>Owner controls for classifying the collected dataset.</p></div>
+<div class="card" id="sample-method"></div>
+<div class="card"><label class="field">Choose comments<select id="run-scope"><option value="sample">Fixed sample</option><option value="all">Full dataset</option></select></label><label class="field">Run code<input id="code" type="password" autocomplete="off" placeholder="Enter owner run code"></label>
+<div class="notice warn">Running either selection uses API quota and may incur cost. Start with the one-request limit and check your usage. Estimate the run first. Duplicates and 40 earlier test items are excluded. Both current sets sit outside Input. The engine reuses only compatible saved results. Quota errors stop the run so you can resume later. Results are saved in this browser. Download the JSON and add it to data/results.json before redeploying to publish findings.</div>
+<label class="field">Comments per request<select id="batch-size"><option>10</option><option>5</option></select></label><label class="field">Maximum Gemini requests this run<input type="number" id="request-cap" min="1" max="1000" value="1"></label><div class="actions"><button class="btn" id="plan-run">Estimate selected run</button><button class="btn" id="run" disabled>Start paid AI run</button><button class="btn secondary" id="download">Download all saved results</button><button class="btn secondary" id="sample-file">Download sample IDs</button><button class="btn secondary" id="failed-download">Download failed IDs</button></div>
+<p class="tagline" id="progress-label" aria-live="polite"></p><div class="progress" aria-hidden="true"><div id="progress-fill"></div></div><div id="run-status" class="status" role="status"></div></div>
+</section>
+<footer class="foot" id="workspace-foot" hidden>Splitwise Research Studio · Research prototype · Public feedback is directional evidence. Model labels require human validation.</footer>
+</main>
+<script id="app-code">
+const DATASET="1e1d5ecd7aefac58983d8492a7f7fb7d31ffb6f2315ee43ba70fedbb4356beed",PROMPT_HASH="3f3e589603009e90216d3fe14bb2cc1c0844320211617a0268126d75af5ffa44",LISTS={"topic":["Recording a payment","Paying or transferring money","Balance unclear or wrong","Friends paying back","Reminders and notifications","Price or limits or ads","Other app issues","Praise only","Too vague to tell"],"delay_reason":["Waiting to offset or batch","Forgot or put off","Amount doubted or disputed","Awkward to ask","Refused or ignored","Cannot pay yet","Payment or transfer problem","Paid but not recorded","Other or new reason","None stated"],"evidence":["Own experience","Opinion or advice","Feature request","Not about shared money"],"status":["Settled quickly","Settled late","Still open","Unknown","Open past day 7"],"group_type":["Flatmates","Trip","Couple","Colleagues","Family","Friends","Unknown"],"settle_method":["UPI","Bank transfer","Cash","Inside the app","Offset against other costs","Unknown"],"role":["Paid first","Owes money","Organiser","Unknown"],"record_status":["Recorded","Paid but not recorded","Unknown"]};
+'use strict';
+const $=id=>document.getElementById(id), fmt=n=>n.toLocaleString('en-IN');
+const F=['topic','delay_reason','evidence','status'];
+const NAMES={topic:'Topic',delay_reason:'Delay reason',evidence:'Evidence',status:'Payment timing',group_type:'Group type',role:'Writer’s role',settle_method:'Payment method',record_status:'Recording',quote:'Supporting excerpt',other_reason:'Other reason',group_size:'Group size',amount:'Bill or share amount',add_reason:'Why they logged it',expected_next:'Expected next step',checks:'Checks and doubts',conversation:'What people said',unmet_need:'Unmet need',fast_reason:'What helped quick settlement',last_payer:'Last payer described',timing_quote:'Timing excerpt',record_quote:'Recording excerpt'};
+const EXTRA=['amount','group_size','add_reason','expected_next','checks','conversation','unmet_need','fast_reason','last_payer'];
+const ESC={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>ESC[c]);
+const table=(heads,rows)=>'<div class="tablewrap" tabindex="0"><table><thead><tr>'+heads.map(x=>'<th scope="col">'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td class="'+(String(x).length>52?'long':'')+'">'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+const empty=x=>'<p class="no-data">'+esc(x)+'</p>';
+const norm=t=>String(t||'').trim().replace(/\s+/g,' ').toLowerCase();
+const sum=(a,p)=>a.reduce((v,r)=>v+Number(!!p(r)),0);
+const ratio=(n,d)=>d?fmt(n)+' / '+fmt(d)+' ('+(100*n/d).toFixed(1)+'%)':'—';
+const unique=a=>[...new Set(a)];
+const digest=async text=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text))),x=>x.toString(16).padStart(2,'0')).join('');
+function countBy(rows,k){const m=new Map();for(const r of rows){const v=r[k]||'Unknown';m.set(v,(m.get(v)||0)+1)}return [...m].sort((a,b)=>b[1]-a[1])}
+function bars(entries,total){const max=Math.max(1,...entries.map(x=>x[1]));return entries.map(([k,n])=>'<div class="bar-row"><span>'+esc(k)+'</span><div class="track"><div class="fill" style="width:'+100*n/max+'%"></div></div><span class="num">'+(total?fmt(n)+' / '+fmt(total):fmt(n))+'</span></div>').join('')}
+function status(id,msg,error=false){$(id).textContent=msg;$(id).classList.toggle('error',error)}
+function download(name,obj,tsv=false){const url=URL.createObjectURL(new Blob([tsv?obj:JSON.stringify(obj,null,2)],{type:tsv?'text/tab-separated-values;charset=utf-8':'application/json'}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function prepare(raw,held){
+ const avoid=new Set(held),group=new Map(),first=new Map(),short=new Set(),blocked=new Set();
+ for(const x of raw){const masked=avoid.has(x.id)&&x.text===null&&x.match&&x.exact;
+  const t=masked?'\0'+x.match:norm(x.text);if(!t||first.has(x.id))throw Error('Input has empty text or a duplicate ID.');
+  if(!group.has(t))group.set(t,[]);let ids=group.get(t);ids.push(x.id);first.set(x.id,ids[0]);
+  if(avoid.has(x.id))blocked.add(t);if(masked?x.short:t.split(' ').length<=3)short.add(x.id)}
+ const repeated=new Set(),reserve=new Set(),eligible=[];
+ for(const [t,ids] of group){if(ids.length>1)ids.forEach(id=>repeated.add(id));if(blocked.has(t))ids.forEach(id=>reserve.add(id));else eligible.push(ids[0])}
+ return {first,short,repeated,reserve,blocked,eligible,distinct:group.size};
+}
+function cross(rows,field,by,labels,cols=unique(rows.map(x=>x[by]||'Unknown'))){
+ if(!rows.length)return empty('No eligible labels yet.');
+ const buckets=cols.map(c=>rows.filter(x=>(x[by]||'Unknown')===c));buckets.push(rows);
+ return table([NAMES[field]||'Theme',...cols,'All'],labels.map(t=>[t,...buckets.map(b=>ratio(sum(b,x=>x[field]===t),b.length))]));
+}
+function supported(r,k){return typeof r[k]==='string'&&!!r[k].trim()&&r[k]!=='Unknown'&&r.text.includes(r[k])}
+const own=r=>r.evidence==='Own experience'&&!SKIP.includes(r.topic);
+const onlyRecordTiming=r=>r.record_status==='Paid but not recorded'&&supported(r,'record_quote')&&r.timing_quote===r.record_quote;
+const paymentSafe=r=>onlyRecordTiming(r)&&['Settled late','Open past day 7'].includes(r.status)?{...r,status:'Unknown',timing_quote:'Unknown'}:r;
+const late=r=>['Settled late','Open past day 7'].includes(r.status)&&supported(r,'timing_quote')&&!onlyRecordTiming(r);
+const gap=r=>own(r)&&r.record_status==='Paid but not recorded'&&supported(r,'record_quote');
+const delay=r=>own(r)&&r.status!=='Settled quickly'&&LISTS.delay_reason.includes(r.delay_reason)&&!['None stated','Paid but not recorded'].includes(r.delay_reason)&&r.quote_ok&&supported(r,'quote');
+const SKIP=['Praise only','Price or limits or ads','Too vague to tell','Other app issues'];
+const reasons=LISTS.delay_reason.filter(t=>!['None stated','Paid but not recorded'].includes(t));
+const stamps=m=>[m?.prompt_sha256,m?.model_requested,m?.model_version||'unreported'].join('/');
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const prefix='sw4-'+DATASET.slice(0,16)+'-';
+// New evaluation storage. Preserve notes and previously saved research data.
+const storageKey=k=>prefix+(/^(?:blind-|tuning-|freeze$)/.test(k)?'br52-':'')+k;
+function read(k,def){try{return JSON.parse(localStorage.getItem(storageKey(k))||'null')??def}catch{return def}}
+function write(k,v){try{localStorage.setItem(storageKey(k),JSON.stringify(v))}catch{throw Error('This browser could not save progress. Export a copy before closing.')}}
+let holdoutHashes=new Set(),items=[],byID=new Map(),meta={},audit,eligible=[],sources=[],page=0,records=new Map(),runStamp='',busy=false,ready=false,ignored=0;
+let judgments=read('judgments',{}),notes=read('notes',[]),failures=read('failures-'+PROMPT_HASH,{}),stageNames=['Added','Checked','Agreed','Paid','Recorded'];
+function checkResult(r,x){
+ if(!x||!r||r.error||typeof x.text!=='string'||r.text!==x.text||r.id!==x.id||r.meta?.prompt_sha256!==PROMPT_HASH||r.meta?.dataset!==DATASET||!r.meta?.model_requested||!Object.keys(LISTS).every(k=>LISTS[k].includes(r[k])))return false;
+ if((r.status!=='Unknown'&&!supported(r,'timing_quote'))||(r.record_status!=='Unknown'&&!supported(r,'record_quote')))return false;
+ if(r.delay_reason!=='None stated'&&(!r.quote_ok||!supported(r,'quote')))return false;
+ if(r.quote&&(!supported(r,'quote')||r.quote.trim().split(/\s+/).length>14))return false;
+ if(r.delay_reason==='Paid but not recorded'&&r.record_status!=='Paid but not recorded')return false;
+ if(r.status==='Settled quickly'&&!['Paid but not recorded','None stated'].includes(r.delay_reason))return false;
+ if(r.delay_reason==='Other or new reason'&&!supported(r,'other_reason'))return false;
+ if(!own(r)&&(r.status!=='Unknown'||r.delay_reason!=='None stated'||r.record_status!=='Unknown'))return false;
+ return EXTRA.every(k=>r[k]==='Unknown'||supported(r,k))
+}
+function loadResults(pub,saved){
+ const candidates=new Map();
+ for(const r of [...pub,...saved]){
+  const x=byID.get(r?.id);if(!x||audit.reserve.has(x.id)||audit.first.get(x.id)!==x.id||!checkResult(r,x)){ignored++;continue}
+  const key=stamps(r.meta);if(!candidates.has(key))candidates.set(key,new Map());
+  candidates.get(key).set(r.id,paymentSafe({...r,...x}));
+ }
+ const preference=read('active','');
+ runStamp=candidates.has(preference)?preference:([...candidates.keys()][0]||'');
+ records=candidates.get(runStamp)||new Map();
+ for(const [key,g] of candidates)if(key!==runStamp)ignored+=g.size;
+}
+function tab(id){
+ $('workspace-nav').hidden=$('workspace-foot').hidden=id==='opening';
+ if(id==='answers')setTimeout(()=>$('answers-title').focus?.({preventScroll:true}),0);
+
+ document.querySelectorAll('.panel').forEach(p=>p.hidden=p.id!==id);
+ document.querySelectorAll('[data-tab]').forEach(b=>{b.setAttribute('aria-selected',String(b.dataset.tab===id));b.tabIndex=b.dataset.tab===id?0:-1});
+ if(id==='explore'&&ready)renderExplore()
+}
+document.querySelectorAll('[data-tab],[data-go]').forEach(b=>b.addEventListener('click',()=>tab(b.dataset.tab||b.dataset.go)));
+document.querySelector('.nav').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;const a=[...document.querySelectorAll('[data-tab]')],i=a.indexOf(document.activeElement);if(i<0)return;e.preventDefault();const n=e.key==='Home'?0:e.key==='End'?a.length-1:(i+(e.key==='ArrowRight'?1:-1)+a.length)%a.length;tab(a[n].dataset.tab);a[n].focus()});
+function validNote(n){const x=byID.get(n.id);return x&&!audit.reserve.has(x.id)&&stageNames.includes(n.stage)&&n.quote?.trim()&&x.text.includes(n.quote)}
+function journey(){
+ const valid=notes.filter(validNote);
+ $('journey').innerHTML=stageNames.map(s=>{const n=new Set(valid.filter(x=>x.stage===s).map(x=>audit.first.get(x.id))).size;return '<div><b>'+s+'</b><span>'+(n?fmt(n)+' checked':'Unknown')+'</span></div>'}).join('');
+ $('manual-notes').innerHTML=valid.length?table(['ID','Stage','Exact quote'],valid.map(n=>[n.id,n.stage,n.quote])):empty('No manual notes yet.')
+}
+$('save-note').onclick=()=>{const n={id:$('note-id').value.trim(),stage:$('note-stage').value,quote:$('note-quote').value.trim()};
+ if(!ready||!validNote(n))return status('note-status','Use a research item ID and an exact excerpt. Test items stay reserved.',true);
+ notes=notes.filter(x=>x.id!==n.id||x.stage!==n.stage);notes.push(n);journey();
+ try{write('notes',notes);status('note-status','Saved in this browser.')}catch(e){status('note-status',e.message,true)}
+};
+$('export-notes').onclick=()=>download('research-notes.json',{dataset:DATASET,run:runStamp,author:'Researcher',judgments,journey_notes:notes});
+$('evidence-export').onclick=()=>{
+ if(!ready)return;
+ const list=[...records.values()],reviews=['tuning','blind'].map(k=>read(k+'-report',null)).filter(Boolean);
+ download('evidence-log-private.json',{
+   exported_utc:new Date().toISOString(),dataset:DATASET,study:'All shares settled within seven days of expense addition',
+   unit:'Public comments, no expense-level settlement rate',provenance:meta.audit,
+   fixed_sample:sampleMetadata(),
+   counts:{headers:['source','collected','distinct','reserved','eligible','analysed','failed','pending'],rows:coverageRows(list)},
+   classification:list[0]?.meta||'Pending', version:runStamp||'Pending',failure_reasons:failures,
+   blind_design:{release:'5.2',set:meta.sets.Blind,scope:'20 external excerpts selected with AI assistance. 20 Reddit threads outside Tuning and Input. Independent human labels required. This targeted test cannot estimate overall accuracy or payment rates.'},
+   review:reviews.map(r=>({set:r.kind,label_origin:r.origin,version:r.run,completed:r.completed,scores:r.scores,disagreements:r.rows.filter(x=>F.some(k=>x.human[k]!==x.engine?.[k])).map(x=>({id:x.id,human:x.human,engine:Object.fromEntries(F.map(k=>[k,x.engine?.[k]||'Invalid'])),reviewer_decision:x.decision||'Pending'})),reviewer_notes:r.rows.filter(x=>x.decision).map(x=>({id:x.id,decision:x.decision}))})),
+   review_status:reviews.length?'Check model and prompt versions before combining evidence.':'Pending',
+   researcher_judgments:judgments,journey:notes.filter(validNote),
+   limits:'Public posts omit many quiet settlements. Source permissions, links and residence are unverified. Check with recent quick and slow groups.'
+ });
+};
+function displayQuotes(list,key='quote',limit=10){
+ return list.slice(0,limit).map(r=>'<p><span class="chip">'+esc(r.id)+'</span> '+esc(r[key])+' <small>'+esc(r.source)+'</small></p>').join('')+(list.length>limit?'<p class="tagline">First '+limit+' shown. Download results for all rows.</p>':'')
+}
+let overviewGroups=[],overviewSize=0;
+function opportunityTable(){
+ $('opportunity-grid').innerHTML=overviewGroups.length?table(['Opportunity','First-hand / total','Sources','Day 7 missed / accounts','Example and ID','Your impact','Your influence','Within rules?','Your decision'],overviewGroups.map(([name,a])=>{
+  const j=judgments[name]||{},e=a[0],r=name==='Paid but not recorded';
+  return [name,ratio(a.length,overviewSize),countBy(a,'source').map(([s,n])=>s+' '+n).join(' · '),ratio(sum(a,late),a.length),e.id+' · '+(r?e.record_quote:e.quote),...[j.impact,j.influence,j.constraints,j.decision].map(v=>v||'Not reviewed')];
+ })):''
+}
+function compare(people,why,gaps){
+ const groups=[...countBy(why,'delay_reason').map(([name])=>[name,why.filter(x=>x.delay_reason===name)]),...(gaps.length?[['Paid but not recorded',gaps]]:[])];
+ overviewGroups=groups;overviewSize=people.length;opportunityTable();
+ $('opportunities').innerHTML=groups.map(([name,a])=>{
+  const j=judgments[name]||{},record=name==='Paid but not recorded',n=sum(a,late);
+  const select=(k,title,vals)=>'<label class="field">'+title+'<select class="judge" data-group="'+esc(name)+'" data-k="'+k+'">'+['Not reviewed',...vals].map(t=>'<option'+(j[k]===t?' selected':'')+'>'+t+'</option>').join('')+'</select></label>';
+  const field=(k,title)=>'<label class="field">'+title+'<textarea class="judge" rows="2" data-group="'+esc(name)+'" data-k="'+k+'">'+esc(j[k]||'')+'</textarea></label>';
+  const source=countBy(a,'source').map(([s,v])=>s+' '+v).join(' · ');
+  return '<article class="sep"><h3>'+esc(name)+'</h3><p><b>'+ratio(a.length,people.length)+'</b> of first-hand accounts · '+esc(source)+'</p><p>'+(record?'Record issue only. Any missed deadline needs independent timing evidence. ':'')+'Missed day 7 in '+n+' of '+a.length+' accounts. '+sum(a,r=>r.status==='Settled quickly')+' describe on-time payment. '+sum(a,r=>['Still open','Unknown'].includes(r.status))+' have uncertain timing. A shared account cannot prove what caused the missed deadline.</p>'+displayQuotes(a,record?'record_quote':'quote',1)+'<details><summary>Your judgment · '+esc(j.influence||'Not reviewed')+'</summary><div class="subgrid">'+select('impact','What could change?',['Actual payment','Record accuracy only','Both','Unclear'])+select('influence','Can Splitwise influence it?',['Yes','Partly','No','Unclear'])+select('constraints','Within the project rules?',['Yes','No','Unclear'])+select('decision','Research decision',['Investigate','Prioritise','Defer','Reject'])+field('why','How could it affect day seven?')+field('check','Supporting or conflicting interview evidence')+'</div></details></article>'
+ }).join('')||empty('No supported opportunities yet. Research judgments are never generated by AI.');
+}
+$('opportunities').addEventListener('input',e=>{const {group,k}=e.target.dataset;if(!group||!k)return;judgments[group]={...judgments[group],[k]:e.target.value};if(e.target.tagName==='SELECT'){opportunityTable();if(k==='influence')e.target.closest('details').querySelector('summary').textContent='Your judgment · '+e.target.value}try{write('judgments',judgments)}catch(err){status('overview-status',err.message,true)}});
+function progress(){const pool=runPool(),n=sum(pool,x=>records.has(x.id)),total=pool.length;$('progress-fill').style.width=(total?100*n/total:0)+'%';$('progress-label').textContent=fmt(n)+' of '+fmt(total)+' unique research comments analysed. '+sum(pool,x=>!records.has(x.id)&&!!failures[x.id])+' failed in this selection.'}
+
+// v5 • deterministic stratified sample. Input has already been deduplicated and screened.
+const DRAW_SEED=507193,DRAW_SIZE=300,DRAW_FLOOR=5;
+let sample=[],sampleIDs=new Set();
+const lexical=(a,b)=>a<b?-1:a>b?1:0;
+function drawSample(pool,target=DRAW_SIZE,seed=DRAW_SEED){
+ const rand=()=>{let x=seed=(seed+0x6D2B79F5)>>>0;x=Math.imul(x^(x>>>15),x|1);x^=x+Math.imul(x^(x>>>7),x|61);return ((x^(x>>>14))>>>0)/4294967296};
+ function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+ const groups=new Map();
+ for(const x of pool){if(!groups.has(x.source))groups.set(x.source,[]);groups.get(x.source).push(x)}
+ if(!groups.size)return [];
+ const n=Math.min(pool.length,target),floor=Math.min(Math.floor(n/groups.size),DRAW_FLOOR);
+ const bins=[...groups.keys()].sort(lexical).map(source=>{
+  const rows=groups.get(source).sort((a,b)=>lexical(a.id,b.id));
+  return {source,rows,take:Math.min(floor,rows.length)};
+ });
+ const seats=()=>bins.reduce((a,b)=>a+b.take,0);
+ const left=n-seats(),available=pool.length-seats();
+ for(const b of bins){
+  const exact=available?(b.rows.length-b.take)*left/available:0;
+  b.take+=Math.floor(exact);b.remainder=exact-Math.floor(exact);
+ }
+ const ranking=bins.slice().sort((a,b)=>b.remainder-a.remainder||lexical(a.source,b.source));
+ for(let i=0,rest=n-seats();i<rest;i++)ranking[i].take++;
+ return shuffle(bins.flatMap(b=>shuffle(b.rows).slice(0,b.take)));
+}
+function sampleMetadata(){
+ return {seed:DRAW_SEED,algorithm:'source-floor-5-largest-remainder-mulberry32-fisher-yates-v1',dataset:DATASET,raw:items.length,disabled: audit.reserve.size,duplicates:items.length-audit.distinct,eligible:eligible.length,n:sample.length,source_mix:countBy(sample,'source'),ids:sample.map(x=>x.id)}
+}
+function sampleInfo(){
+ const d=sampleMetadata(),mix=sources.map(s=>{
+  const eq=r=>r.source===s,group=sample.filter(eq);
+  return [s,sum(eligible,eq),group.length,sum(group,r=>records.has(r.id)),sum(group,r=>!records.has(r.id)&&!!failures[r.id])];
+ });
+ const done=sum(sample,x=>records.has(x.id)),failed=sum(sample,x=>!records.has(x.id)&&!!failures[x.id]);
+ const copy='<p><b>'+fmt(d.n)+' comments drawn</b> · '+fmt(done)+' analysed · '+fmt(failed)+' failed · '+fmt(d.n-done-failed)+' pending</p>'+
+ '<p class="tagline">'+fmt(sum(sample,x=>['Google Play','App Store'].includes(x.source)))+' / '+fmt(d.n)+' selected comments come from app stores. Smaller sources get extra weight. This sample cannot represent all users.</p>'+
+ '<details><summary>Source mix and selection method</summary>'+
+ table(['Source','Eligible','Drawn','Analysed','Failed'],mix)+
+ '<p class="tagline">'+fmt(d.raw)+' collected − '+fmt(d.duplicates)+' repeat copies − '+fmt(d.disabled)+' reserved in Input ('+fmt(d.disabled-meta.retiredBlind.length)+' former Tuning, '+fmt(meta.retiredBlind.length)+' retired Blind) = '+fmt(d.eligible)+' eligible. The '+fmt(meta.externalBlind.length)+' fresh Blind items are outside Input.</p>'+
+ '<p class="tagline">Ignore case and extra spaces, keep the first source per text, and exclude held-out texts. Take up to '+DRAW_FLOOR+' per source first. Divide remaining places in proportion to remaining source sizes. Give extra places to the largest fractional remainders, breaking ties by source name.</p>'+
+ '<p class="tagline">Seed '+DRAW_SEED+'. Sort sources and IDs alphabetically. Shuffle each source without replacement using Mulberry32 and Fisher–Yates, take its allocation and shuffle the combined list. Retry failures in place. The sample stays fixed.</p>'+
+ '<details><summary>Selected IDs in run order</summary><p class="tagline">'+sample.map(x=>esc(x.id)).join(' · ')+'</p></details></details>';
+ for(const id of ['sample-description','sample-method']){
+  const el=$(id),opened=el.querySelector?.('details')?.open;
+  el.innerHTML=copy;if(opened)el.querySelector('details').open=true;
+ }
+}
+const runPool=()=>$('run-scope').value==='sample'?sample:eligible;
+
+// Coverage means breadth of directly supported evidence. It never estimates accuracy or prevalence.
+const strengthLabels=['Not enough evidence','Limited','Moderate','Strong'];
+const confidenceBands=[[12,3],[6,2],[3,1]];
+function breadth(list){
+ const counts=new Set(list.map(x=>x.r.id)),outlets=new Set(list.map(x=>x.r.source));
+ for(let i=0;i<confidenceBands.length;i++){
+  const [n,s]=confidenceBands[i];if(counts.size>=n&&outlets.size>=s)return confidenceBands.length-i
+ }
+ return 0
+}
+function evidence(r,k){
+ if(!supported(r,k)||!norm(r[k])||norm(r[k])==='unknown'||r[k].length>300||r[k].trim().split(/\s+/).length>(k==='quote'?14:24))return '';
+ return r[k]
+}
+// For enum fields the original schema has no dedicated excerpt. Require literal context as well.
+const anchors={
+ 'UPI':/\bupi\b/i,'Cash':/\bcash\b/i,'Bank transfer':/\b(?:bank transfer|NEFT|IMPS|RTGS)\b/i,
+ 'Inside the app':/\b(?:in[- ]app|(?:on|inside|using|through|via) (?:the app|splitwise))\b/i,
+ 'Offset against other costs':/\b(?:offset|adjusted?|cancelled out|balanc(?:e|ed) out|next time|next outing|next round|take turns)\b/i,
+ 'Paid first':/\b(?:i|we)\s+(?:had\s+)?(?:paid|pay|covered|cover|fronted|picked up|settled)|\bmy (?:card|money)\b/i,
+ 'Flatmates':/\b(?:flat[- ]?mates?|room[- ]?mates?|house[- ]?mates?)\b/i,'Trip':/\b(?:trips?|travel\w*|vacation|holiday)\b/i,
+ 'Couple':/\b(?:couple|spouse|wife|partner|husband|boyfriend|girlfriend)\b/i,'Family':/\b(?:family|siblings?|brothers?|sisters?|parents?|cousins?)\b/i,
+ 'Colleagues':/\b(?:colleagues?|co[- ]?workers?|office mates?|teammates?)\b/i,'Friends':/\b(?:friends?|buddies|pals?)\b/i
+};
+function enumExcerpt(r,field){
+ const regex=anchors[r[field]];
+ if(!(regex instanceof RegExp))return '';
+ const m=regex.exec(r.text);if(!m)return '';
+ const s=r.text,l=s.slice(0,m.index).match(/(?:\S+\s+){0,6}$/u)[0],h=s.slice(m.index+m[0].length).match(/^(?:\s+\S+){0,8}/u)[0];
+ return (l+m[0]+h).trim()
+}
+function numericSize(s){
+ const a=s.match(/\b\d{1,4}\b/g);
+ if(!a||a.length!==1||/[.,]\d|[+₹$€%]|(?:\d\s*[-–]\s*\d)/.test(s)||Number(a[0])<2)return '';
+ const n=Number(a[0]);return n===2?'2 people':n<=4?'3–4 people':n<=8?'5–8 people':'9+ people'
+}
+function moneyBand(s){
+ const m=s.match(/(?:₹|\bINR\b|\bRs\.?)\s*([0-9][\d,]*(?:\.\d+)?)(?![\d,.]*\d|[a-z])/i);
+ if(!m||(s.match(/\d[\d,.]*/g)||[]).length!==1||/\b(?:lakh|crore|thousand|million)\b|[+%]/i.test(s))return '';
+ const share=/\b(?:shares?|per (?:head|person)|each|my part)\b/i.test(s),bill=/\b(?:total|bill|entire|overall)\b/i.test(s);
+ if(share===bill||!/^([0-9]+|[0-9]{1,3}(?:,[0-9]{3})+|[0-9]{1,2}(?:,[0-9]{2})+,[0-9]{3})(?:\.\d+)?$/.test(m[1]))return '';
+ const n=Number(m[1].replace(/,/g,''));if(!(n>0))return '';
+ return (share?'Share':'Bill')+' · '+(n<200?'below ₹200':n<1000?'₹200–999':n<5000?'₹1,000–4,999':'₹5,000+')
+}
+function evidencePart(label,base,fn){
+ const entries=[];
+ for(const r of base){const result=fn(r);if(!result)continue;
+  const obj=typeof result==='string'?{q:result}:result;
+  if(!obj.q||!r.text.includes(obj.q))continue;
+  entries.push({r,...obj});
+ }
+ return {label,entries,base:base.length,level:breadth(entries)}
+}
+function partsBy(entries,key){
+ const m=new Map();
+ for(const x of entries){const value=key(x);if(!m.has(value))m.set(value,[]);m.get(value).push(x)}
+ return [...m.entries()].sort((a,b)=>b[1].length-a[1].length||lexical(a[0],b[0]))
+}
+function splitPart(label,base,fn){
+ const part=evidencePart(label,base,fn);
+ const groups=partsBy(part.entries,x=>x.category);
+ part.breakdown=groups.map(([name,a])=>[name,sum(a,x=>late(x.r)),a.length]);
+ const pair=clusters=>clusters.map(([,v])=>breadth(v)).sort((a,b)=>b-a)[1]||0;
+ part.level=label==='Amount'?Math.max(...['Bill','Share'].map(prefix=>pair(groups.filter(([k])=>k.startsWith(prefix))))):pair(groups);
+ return part
+}
+function buildAnswers(rows){
+ const people=rows.filter(own),needsBase=rows.filter(x=>own(x)||x.evidence==='Feature request'&&!SKIP.includes(x.topic));
+ const detail=(title,k)=>evidencePart(title,people,r=>evidence(r,k));
+ const timing=r=>evidence(r,'timing_quote');
+ const ontime=r=>r.status==='Settled quickly'&&timing(r);
+ const missed=r=>late(r)&&timing(r);
+ const timed=people.filter(x=>ontime(x)||missed(x));
+ const cards=[];
+ function add(title,base,parts,description,unit='first-hand accounts'){
+  const union=new Map();
+  for(const {entries} of parts)for(const e of entries)union.set(e.r.id,e.r);
+  const used=[...union.values()];
+  cards.push({title,base,parts,description,unit,used,level:Math.min(...parts.map(x=>x.level))})
+ }
+ const reason=r=>r.delay_reason==='Other or new reason'?evidence(r,'other_reason')||r.delay_reason:r.delay_reason;
+ const withReason=r=>delay(r)&&evidence(r,'quote');
+ add('Why do people add expenses, and what do they expect?',people,[
+  detail('Reason for adding','add_reason'),detail('Expected next step','expected_next')
+ ],'An expectation is what the writer hoped would happen. It does not confirm an outcome.');
+ add('What happens before settlement?',people,[
+  detail('Checks described','checks'),detail('Discussion about repayment','conversation'),
+  evidencePart('Reasons for waiting',people,r=>withReason(r)&&({q:r.quote,category:reason(r)}))
+ ],'These are reported actions. A comment may describe several actions without establishing their order.');
+ const fast=people.filter(ontime),slow=people.filter(missed);
+ add('Why do some bills settle quickly while others stay open?',people,[
+  evidencePart('Everyone paid by day 7 · stated reason',fast,r=>({q:evidence(r,'fast_reason'),also:timing(r)})),
+  evidencePart('Missed day 7 · stated reason',slow,r=>withReason(r)&&({q:r.quote,category:reason(r),also:timing(r)}))
+ ],fmt(people.filter(r=>withReason(r)&&!missed(r)).length)+' other accounts report a payment delay without a confirmed missed deadline. '+fmt(people.filter(gap).length)+' mention a missing record after payment. Recording alone cannot establish a late payment.');
+ add('How do people pay, and what happens next?',people,[
+  evidencePart('Payment method',people,r=>({q:enumExcerpt(r,'settle_method'),category:r.settle_method})),
+  evidencePart('Record after payment',people,r=>r.record_status!=='Unknown'&&({q:evidence(r,'record_quote'),category:r.record_status})),
+  evidencePart('Both in the same account',people,r=>r.record_status!=='Unknown'&&evidence(r,'record_quote')&&({q:enumExcerpt(r,'settle_method'),also:r.record_quote,category:r.settle_method+' · '+r.record_status}))
+ ],'The third line connects a method to an explicit record in the same account. An open balance alone does not establish nonpayment.');
+ add('Who pays first, and who pays last?',people,[
+  evidencePart('Writer paid first',people,r=>r.role==='Paid first'&&enumExcerpt(r,'role')),detail('Final payer described','last_payer')
+ ],'The original classifier identifies when the writer paid first. It does not identify every initial payer.');
+ add('What do people check, trust or doubt?',people,[detail('Checks or doubts in the writer’s words','checks')],'A check can confirm a split. It does not by itself indicate a dispute.');
+ add('What do people say about money owed?',people,[detail('What was said or left unsaid','conversation')],'These are accounts of conversations. A writer may describe a message without quoting it directly.');
+ add('How does timing vary by group, size and amount?',timed,[
+  splitPart('Group type',timed,r=>({q:enumExcerpt(r,'group_type'),category:r.group_type,also:timing(r)})),
+  splitPart('Group size',timed,r=>{const q=evidence(r,'group_size'),category=numericSize(q);return category&&{q,category,also:timing(r)}}),
+  splitPart('Amount',timed,r=>{const q=evidence(r,'amount'),category=moneyBand(q);return category&&{q,category,also:timing(r)}})
+ ],'Each split shows missed deadlines over known outcomes. Only explicit numeric sizes and INR amounts identified as bills or shares are grouped. Compare like amounts only.','accounts with day-seven timing');
+ const requests=evidencePart('Repeated unmet needs',needsBase,r=>evidence(r,'unmet_need'));
+ const patterns=partsBy(requests.entries,e=>norm(e.q)).filter(([key,a])=>a.length>=2);
+ requests.entries=patterns.flatMap(([,a])=>a.map(e=>({...e,category:a[0].q})));
+ requests.level=patterns.length?Math.max(...patterns.map(([,a])=>breadth(a))):0;
+ add('Which unmet needs come up repeatedly?',needsBase,[requests],fmt(patterns.length)+' repeated wordings. A phrase must occur in at least two distinct comments. We ignore case and extra spaces. Different wording can hide the same need.','first-hand accounts or feature requests');
+ return cards
+}
+
+
+function sourceLine(support,base){
+ const hits=new Map(countBy(support,'source'));
+ return countBy(base,'source').map(([s,n])=>esc(s)+' '+fmt(hits.get(s)||0)+' / '+fmt(n)).join(' · ')||'No eligible sources yet'
+}
+function renderPart(p){
+ const group=p.breakdown,has=p.entries.length,groups=partsBy(p.entries,x=>x.category||'');
+ let detail='';
+ if(group&&group.length)detail=table(['Group','Missed day 7','Known timing'],group);
+ else if(groups.length&&groups[0][0])detail='<div class="answer-tags">'+groups.slice(0,6).map(([k,v])=>'<span class="chip">'+esc(k)+' · '+fmt(v.length)+' / '+fmt(p.base)+'</span>').join('')+(groups.length>6?'<small>First six of '+fmt(groups.length)+' groups</small>':'')+'</div>';
+ if(has){
+  const examples=groups.slice(0,5).map(([,a])=>a[0]);
+  if(examples.length===1&&p.entries.length>1)examples.push(p.entries[1]);
+  detail+='<details><summary>Exact excerpts · '+fmt(examples.length)+' of '+fmt(has)+'</summary>'+examples.map(({r,q,also,category})=>
+    '<div class="answer-quote"><b>'+esc(r.id)+'</b> · '+esc(r.source)+(category?' · '+esc(category):'')+'<blockquote>'+esc(q)+'</blockquote>'+
+    (also&&also!==q&&r.text.includes(also)?'<blockquote>'+esc(also)+'</blockquote>':'')+'</div>').join('')+'</details>'
+ }
+ return '<div class="answer-part"><div class="part-head"><span>'+esc(p.label)+'</span><strong>'+fmt(p.entries.length)+' / '+fmt(p.base)+'</strong></div>'+detail+'</div>'
+}
+function summaryFinding(c,i){
+ if(!c.level)return '';
+ const [a,b,d]=c.parts;
+ const n=p=>fmt(p.entries.length),both=(a,b)=>{const ids=new Set(b.entries.map(e=>e.r.id));return fmt(sum(a.entries,e=>ids.has(e.r.id)))};
+ const top=p=>partsBy(p.entries,e=>e.category||e.q)[0];
+ if(i===0)return both(a,b)+' accounts describe both why the expense was added and what was expected next.';
+ if(i===1)return both(a,b)+' accounts mention both checks and a discussion about repayment.';
+ if(i===2){const [reason,group]=top(b);return fmt(group.length)+' of '+n(b)+' accounts giving a reason for missing day seven report “'+reason+'”.'}
+ if(i===3){const [phrase,group]=top(d);return fmt(group.length)+' of '+n(d)+' accounts describing both steps report “'+phrase+'”.'}
+ if(i===4)return both(a,b)+' accounts describe the writer paying upfront and identify the last payer.';
+ if(i===5||i===6){const [q,g]=top(a);return g.length>1?fmt(g.length)+' accounts use the same wording, “'+q+'”.':'The exact excerpts below show different wording. Each count is an account, not a vote for one explanation.';}
+ if(i===7)return 'Compare how many missed day seven within each group. The base includes only accounts with known timing.';
+ if(i===8){const [phrase,group]=top(a);return fmt(group.length)+' comments repeat the wording “'+phrase+'”.'}
+ return ''
+}
+function renderAnswerCard(c,i){
+ const first=c.parts.flatMap(p=>p.entries)[0],available=c.used.length,finding=summaryFinding(c,i);
+ return '<article class="card answer-card" data-answer="'+(i+1)+'"><div class="answer-top"><span class="tag">Question '+String(i+1).padStart(2,'0')+'</span><span class="chip confidence" data-level="'+c.level+'">Confidence · '+strengthLabels[c.level]+'</span></div><h3>'+esc(c.title)+'</h3>'+
+ '<p class="evidence-count"><strong>'+fmt(available)+' / '+fmt(c.base.length)+'</strong> '+esc(c.unit)+' with relevant evidence</p>'+
+ (finding?'<p class="claim">'+esc(finding)+'</p>':'')+
+ (first?'<div class="lead-quote"><blockquote>'+esc(first.q)+'</blockquote><small>'+esc(first.r.id)+' · '+esc(first.r.source)+'</small></div>':'')+
+ c.parts.map(renderPart).join('')+
+ '<p class="tagline sources-line"><b>Sources</b> · '+sourceLine(c.used,c.base)+'</p>'+
+ (first?'':'<p class="tagline">No verified excerpt or source ID to show.</p>')+
+ '<p class="tagline">'+esc(c.description)+'</p></article>'
+}
+function renderAnswers(){
+ sampleInfo();
+ const all=[...records.values()],selected=$('answers-scope').value==='sample';
+ const pool=selected?sample:eligible;
+ const rows=selected?all.filter(r=>sampleIDs.has(r.id)):all;
+ const n=rows.length,people=rows.filter(own);
+ const bad=sum(pool,x=>!records.has(x.id)&&!!failures[x.id]);
+ const pending=pool.length-n-bad,complete=n===pool.length&&pool.length>0;
+ const state=!n?'No saved results for this selection':complete?'Complete':'Partial results';
+ $('answer-status').textContent=state+' · '+fmt(n)+' / '+fmt(pool.length)+' analysed · '+fmt(people.length)+' first-hand · '+fmt(bad)+' failed · '+fmt(pending)+' pending.'+(ignored?' '+fmt(ignored)+' incompatible or superseded results excluded.':'');
+ $('answer-status').className='notice'+(complete?'':' warn');
+ $('answer-context').textContent=!n?'The sample is ready. To populate the cards, run it under Run dataset and publish the saved results.':'Counts use accepted results only. A comment can support several parts of one answer, but counts once in its headline. Each source shows supporting comments over its base.';
+ const cards=buildAnswers(rows);
+ $('answer-grid').innerHTML=cards.map(renderAnswerCard).join('');
+}
+$('answers-scope').onchange=()=>{if(ready)renderAnswers()};
+$('run-scope').onchange=()=>{resetPlan();if(ready)progress();status('run-status','Selection changed. Estimate the selected run to continue.')};
+
+function coverageRows(rows){
+ return [...sources,null].map(s=>{
+ const match=x=>s===null||s===x.source;
+ const raw=items.filter(match),pool=eligible.filter(match),ok=sum(rows,match),bad=sum(pool,x=>!records.has(x.id)&&!!failures[x.id]);
+ return [s||'All',raw.length,sum(raw,x=>audit.first.get(x.id)===x.id),sum(raw,x=>audit.reserve.has(x.id)),pool.length,ok,bad,Math.max(0,pool.length-ok-bad)];
+ })
+}
+function render(){
+ const rows=[...records.values()],money=rows.filter(r=>!SKIP.includes(r.topic)&&r.evidence!=='Not about shared money'),people=money.filter(own),why=people.filter(delay),gaps=people.filter(gap);
+ const coverage=fmt(rows.length)+' of '+fmt(eligible.length);
+ const sourcesView=coverageRows(rows);
+ $('counts-by-source').innerHTML=table(['Source','Collected','First copy','Reserved','Eligible','Analysed','Failed','Pending'],sourcesView);
+ $('gaps-by-source').innerHTML=cross(people,'record_status','source',LISTS.record_status,sources);
+ status('overview-status',(!rows.length?'No classifications published or saved here. The source totals below describe the input.':(rows.length<eligible.length?'Partial results. ':'Research run complete. ')+coverage+' eligible comments analysed. '+(runStamp?'Model '+runStamp.split('/').slice(1).join(' / ')+'. ':''))+(ignored?' '+ignored+' stale or incompatible results excluded.':''));
+ $('overview-status').className='notice'+(rows.length===eligible.length?'':' warn');
+ for(const [id,n] of [['total',items.length],['labelled',rows.length],['own',people.length],['why',why.length]])$('stat-'+id).textContent=fmt(n);
+ $('funnel').innerHTML=[['Collected',items.length],['Distinct texts',audit.distinct],['After test holdout',eligible.length],['Analysed',rows.length],['Shared money',money.length],['First-hand',people.length],['Payment reason',why.length]].map(([k,n])=>'<div class="stat" style="background:var(--soft);border-radius:12px"><div class="label">'+k+'</div><div class="value">'+fmt(n)+'</div></div>').join('');
+ $('reasons').className='';$('reasons').innerHTML=why.length?bars(countBy(why,'delay_reason'),people.length):empty('No supported delay reasons yet.');
+ $('timing').innerHTML=people.length?bars(countBy(people,'status'),people.length)+'<p class="tagline">Still open means the age is unclear or under seven days. Only Settled late and Open past day 7 indicate a missed deadline. Check the timing excerpt before citing it.</p>':empty('No first-hand accounts classified yet.');
+ $('records').innerHTML=people.length?bars(countBy(people,'record_status'),people.length):empty('No first-hand accounts classified yet.');
+ $('topics').innerHTML=cross(rows,'topic','source',LISTS.topic,sources);
+ const by=$('cross-by').value;
+ const clean=people.map(x=>delay(x)?x:{...x,delay_reason:gap(x)?'Paid but not recorded':'None stated'});
+ $('cross-table').innerHTML=cross(clean,'delay_reason',by,[...reasons,'Paid but not recorded','None stated'],by==='source'?sources:LISTS[by])+'<p class="tagline">A recorded gap with a separate payment reason appears under that payment reason here. All record gaps are counted in the recording panel.</p>';
+ const low=rows.filter(r=>r.stars>=1&&r.stars<=2),high=rows.filter(r=>r.stars>=4&&r.stars<=5);
+ $('rating-table').innerHTML=rows.length?table(['Topic','1–2 stars','4–5 stars'],LISTS.topic.map(t=>[t,...[low,high].map(a=>ratio(sum(a,x=>x.topic===t),a.length))])):empty('No reviews classified yet.');
+ $('quotes').innerHTML=countBy(why,'delay_reason').map(([name,n])=>'<details><summary>'+esc(name)+' · '+n+'</summary>'+displayQuotes(why.filter(r=>r.delay_reason===name))+'</details>').join('')||empty('No delay excerpts yet.');
+ $('details').innerHTML=people.length?EXTRA.map(k=>{let a=people.filter(r=>supported(r,k));return '<details><summary>'+NAMES[k]+' · '+ratio(a.length,people.length)+'</summary><p class="tagline">'+sources.map(s=>esc(s)+' '+ratio(sum(a,x=>x.source===s),sum(people,x=>x.source===s))).join(' · ')+'</p>'+displayQuotes(a,k)+'</details>'}).join(''):empty('No first-hand evidence to inspect yet.');
+ compare(people,why,gaps);journey();progress();renderAnswers();if(!$('explore').hidden)renderExplore()
+}
+$('cross-by').onchange=()=>{if(ready)render()};
+function facts(r){return '<dl class="facts">'+Object.keys(NAMES).map(k=>'<dt>'+NAMES[k]+'</dt><dd>'+esc(r[k]||'Unknown')+'</dd>').join('')+'</dl>'}
+function renderExplore(){
+ if(!ready)return;
+ const q=norm($('search').value),s=$('source-filter').value,k=$('subset').value;
+ const filtered=items.filter(x=>{
+  if((s&&x.source!==s)||(q&&!norm(x.id+' '+x.text).includes(q)))return false;
+  const r=records.get(x.id);return k==='all'||k==='held'&&audit.reserve.has(x.id)||k==='failed'&&!!failures[x.id]||k==='pending'&&!r&&!failures[x.id]&&audit.first.get(x.id)===x.id&&!audit.reserve.has(x.id)||(k==='duplicate'&&audit.repeated.has(x.id))||(k==='short'&&audit.short.has(x.id))||!!(r&&(k==='ready'||k==='delay'&&delay(r)||k==='late'&&late(r)||k==='records'&&gap(r)))
+ });
+ const pages=Math.max(1,Math.ceil(filtered.length/20));page=Math.min(page,pages-1);
+ $('explore-count').textContent=fmt(filtered.length)+' original rows match';
+ $('explore-table').innerHTML=filtered.slice(page*20,page*20+20).map(x=>{
+ const r=records.get(x.id),flags=[x.id,x.source,meta.review_dates[x.id]||'Not available',x.stars?x.stars+' stars':'Unrated',audit.short.has(x.id)?'Short':'',audit.reserve.has(x.id)?'Reserved for tests':'',audit.repeated.has(x.id)?audit.first.get(x.id)===x.id?'First copy':'Repeat of '+audit.first.get(x.id):''].filter(Boolean);
+ return '<div class="sep"><div>'+flags.map(k=>'<span class="chip">'+esc(k)+'</span>').join('')+'</div><p>'+esc(audit.reserve.has(x.id)?'Reserved test text':x.text)+'</p>'+(r?'<details><summary>'+F.map(k=>esc(r[k])).join(' · ')+'</summary>'+facts(r)+'</details>':empty(audit.reserve.has(x.id)?'Excluded from the research run.':audit.first.get(x.id)!==x.id?'Duplicate excluded from counts.':failures[x.id]?'Failed · '+failures[x.id]:'No result yet.'))+'</div>'}).join('')||empty('No matches.');
+ $('page-info').textContent='Page '+(page+1)+' of '+pages;$('prev').disabled=!page;$('next').disabled=page+1>=pages
+}
+let timer;$('search').oninput=()=>{clearTimeout(timer);timer=setTimeout(()=>{page=0;renderExplore()},160)};
+$('source-filter').onchange=$('subset').onchange=()=>{page=0;renderExplore()};
+$('prev').onclick=()=>{page=Math.max(0,page-1);renderExplore()};$('next').onclick=()=>{page++;renderExplore()};
+
+async function serverConfig(){
+ const resp=await fetch('/api/classify',{method:'GET',cache:'no-store'});
+ if(!resp.ok)throw Error('Could not read server configuration. Check the Vercel deployment.');
+ const cfg=await resp.json();
+ if(cfg.prompt_sha256!==PROMPT_HASH||!cfg.model_requested)throw Error('Page and server versions differ. Reload the current deployment.');
+ return cfg
+}
+async function call(batch,code='',evaluation=false){
+ const response=await fetch('/api/classify',{method:'POST',headers:{'content-type':'application/json',...(code?{'x-run-code':code}:{})},body:JSON.stringify({evaluation,items:batch.map(({id,text})=>({id,text}))})});
+ let result;try{result=await response.json()}catch{throw Error('The classifier API did not answer. Check the Vercel function.')}
+ if(!response.ok)throw Error((result.error||'Classifier failed.')+(response.status===429?' Wait '+(response.headers.get('Retry-After')||60)+' seconds.':''));
+ if(result.meta?.prompt_sha256!==PROMPT_HASH||!Array.isArray(result.results))throw Error('Unexpected response or changed prompt. Reload the deployment.');
+ return result
+}
+$('analyse').onclick=async()=>{
+ const a=$('try').value.split('\n').map(x=>x.trim()).filter(Boolean);
+ if(!ready||busy)return status('try-status','Wait until the current action finishes.',true);
+ if(!a.length||a.length>5||a.some(s=>s.length>3000))return status('try-status','Enter 1–5 comments of up to 3,000 characters each.',true);
+ 
+ busy=true;$('analyse').disabled=true;$('tried').innerHTML='';status('try-status','Classifying…');
+ try{
+ if((await Promise.all(a.map(t=>digest(norm(t))))).some(h=>holdoutHashes.has(h)))return status('try-status','Reserved test text. Use Validation after manual labelling.',true);
+ const {results}=await call(a.map((text,i)=>({id:'item'+i,text})));
+ $('tried').innerHTML=results.map((r,i)=>'<article class="sep"><b>'+esc(a[i])+'</b>'+(r.error?empty('The output failed validation. No result was used.'):facts(r))+'</article>').join('');
+ status('try-status',results.filter(r=>!r.error).length+' of '+a.length+' valid. Lab results stay out of the research counts.')
+ }catch(e){status('try-status',e.message,true)}finally{busy=false;$('analyse').disabled=false}
+};
+let plan=null;
+function resetPlan(){plan=null;$('run').disabled=true}
+$('plan-run').onclick=async()=>{
+ if(!ready||busy)return;
+ resetPlan();busy=true;status('run-status','Checking the prompt and remaining comments…');
+ try{
+ const choice=$('run-scope').value;
+ const cfg=await serverConfig();
+ if(choice!==$('run-scope').value)return;
+ if(runStamp&&records.size&&[...records.values()][0].meta.model_requested!==cfg.model_requested)throw Error('Saved results use a different model. Export them first, then use a clean deployment or restore the original model.');
+ const pool=runPool(),pending=pool.filter(x=>!records.has(x.id)),size=Number($('batch-size').value);
+ if(![5,10].includes(size))throw Error('Pick 5 or 10 comments per request.');
+ plan={pending,cfg,size,pool};$('run').disabled=!pending.length;
+ status('run-status',fmt(pending.length)+' comments remain. Up to '+fmt(Math.ceil(pending.length/size))+' requests in batches of '+size+'. The cap below limits this session. The estimate uses no Gemini requests.')
+ }catch(e){status('run-status',e.message,true)}finally{busy=false}
+};
+$('batch-size').onchange=resetPlan;
+// Keep one compact local copy of labels. The verified dataset already holds the source text.
+function storeBatch(list){
+ write('has-cache',true);
+ for(const x of list){
+  const r=records.get(x.id);if(!r)continue;
+  const {text,stars,source,...label}=r;
+  for(const k of [...EXTRA,'timing_quote','record_quote'])if(label[k]==='Unknown')delete label[k];
+  write('label-'+r.id,label)
+ }
+}
+function savedResults(){
+ const saved=[];
+ if(!read('active','')&&!read('has-cache',false))return [];
+ for(const x of eligible){
+  const r=read('label-'+x.id,null);
+  if(r&&r.id===x.id&&r.meta?.dataset===DATASET&&r.meta?.prompt_sha256===PROMPT_HASH){
+   for(const k of [...EXTRA,'timing_quote','record_quote'])if(r[k]==null)r[k]='Unknown';
+   saved.push({...r,...x})
+  }
+ }
+ return saved
+}
+function persist(){
+ write('failures-'+PROMPT_HASH,failures);write('active',runStamp)
+}
+$('run').onclick=async()=>{
+ if(!plan||busy)return;
+ const owner=$('code').value,cap=Number($('request-cap').value);
+ if(!owner)return status('run-status','Enter the owner code first.',true);
+ if(!Number.isInteger(cap)||cap<1||cap>1000)return status('run-status','Choose a request limit between 1 and 1,000.',true);
+ const limit=Math.min(cap,Math.ceil(plan.pending.length/plan.size));
+ if(limit>1&&!window.confirm('Send up to '+limit+' requests to Gemini? These requests may incur charges.'))return;
+ const {pending,cfg,size,pool}=plan;resetPlan();$('plan-run').disabled=$('run-scope').disabled=true;busy=true;
+ try{
+ const current=await serverConfig();if(cfg.model_requested!==current.model_requested)throw Error('Model changed. Estimate again.');
+ let sent=0;
+ for(let i=0;i<pending.length;i+=size){
+ if(sent>=cap){status('run-status','Request cap reached. Estimate again to continue.');return}
+ const batch=pending.slice(i,i+size);
+ if(batch.some(x=>audit.reserve.has(x.id)||!x.text)||(await Promise.all(batch.map(x=>digest(norm(x.text))))).some(h=>holdoutHashes.has(h)))throw Error('Reserved test item found. Run stopped.');
+ sent++;status('run-status','Request '+sent+' of up to '+cap+' this session. Keep this tab open.');
+ let v;
+ try{v=await call(batch,owner);
+ if(v.meta.model_requested!==cfg.model_requested||(runStamp&&stamps(v.meta)!==runStamp))throw Error('Model version changed. Export the previous results and pin the model before starting a separate run.')}
+ catch(e){for(const x of batch)failures[x.id]=e.message;persist();throw e}
+ runStamp=stamps(v.meta);
+ for(const x of batch){
+ const r=v.results.find(a=>a.id===x.id);
+ const entry={...r,...x,meta:{...v.meta,dataset:DATASET}};
+ if(r&&!r.error&&checkResult(entry,x)){records.set(x.id,paymentSafe(entry));delete failures[x.id]}else failures[x.id]='Missing or invalid output'
+ }
+ storeBatch(batch);persist();progress();
+ if(i+size<pending.length&&sent<cap)await sleep(10000);
+ }
+ status('run-status',pool.every(x=>records.has(x.id))?'Selected run complete. Download and publish results.json.':'Some items failed. Download the failed IDs, then estimate again to retry them.')
+ }catch(e){status('run-status',e.message,true)}finally{busy=false;$('plan-run').disabled=$('run-scope').disabled=false;render()}
+};
+$('sample-file').onclick=()=>{if(ready)download('sample-ids.json',sampleMetadata())};
+$('download').onclick=()=>download('results.json',[...records.values()]);
+$('failed-download').onclick=()=>download('failed-items.json',Object.entries(failures).map(([id,reason])=>({id,reason})));
+async function init(){
+ try{
+ const [a,b,c]=await Promise.all(['items','results','research-meta'].map(f=>fetch('data/'+f+'.json')));
+ if(!a.ok||!b.ok||!c.ok)throw Error('A data file is missing.');
+ const [raw,published,info]=await Promise.all([a.text(),b.json(),c.json()]);
+ if(info.dataset!==DATASET||await digest(raw.replace(/\r\n/g,'\n'))!==DATASET)throw Error('Dataset version mismatch. Deploy the full release together.');
+ items=JSON.parse(raw);meta=info;byID=new Map(items.map(x=>[x.id,x]));
+ holdoutHashes=new Set(items.filter(x=>x.text===null).map(x=>x.match));
+ if(holdoutHashes.size!==40||meta.reserved.some(id=>byID.get(id)?.text!==null))throw Error('Protected set mismatch.');
+ if(meta.externalTuning?.length!==20||meta.previousBlind?.length!==20||meta.externalBlind?.length!==20||meta.retiredBlind?.length!==20||new Set(meta.retiredBlind).size!==20||meta.retiredBlind.some(id=>!meta.reserved.includes(id)))throw Error('Missing v5.2 test files. Deploy the full package.');
+ for(const x of [...meta.externalTuning,...meta.externalBlind]){
+  if(byID.has(x.id)||x.text!==null||!x.exact||!x.match||holdoutHashes.has(x.match))throw Error('Blind set conflicts with reserved items.');
+  holdoutHashes.add(x.match);
+ }
+ if(await digest(meta.externalTuning.map(x=>x.id).join('\n'))!==meta.sets.Tuning)throw Error('Tuning IDs do not match this release.');
+ if(await digest(meta.externalBlind.map(x=>x.id).join('\n'))!==meta.sets.Blind)throw Error('Blind IDs do not match this release.');
+ for(const row of meta.previousBlind){if(row.text!==null||!row.match||!row.exact)throw Error('Invalid retired test item.');holdoutHashes.add(row.match)}
+ audit=prepare(items,meta.reserved);
+ if(audit.reserve.size!==40||meta.reserved.some(id=>!byID.has(id)))throw Error('The reserved test IDs do not match the dataset.');
+ eligible=audit.eligible.map(id=>byID.get(id));
+ sample=drawSample(eligible);sampleIDs=new Set(sample.map(x=>x.id));
+ if(sample.length!==Math.min(DRAW_SIZE,eligible.length)||sampleIDs.size!==sample.length||sample.some(x=>audit.reserve.has(x.id)||!x.text))throw Error('Invalid sample selection.');
+ sources=countBy(items,'source').map(x=>x[0]);
+ loadResults(published,savedResults());for(const id of records.keys())delete failures[id];
+ $('duplicate-summary').textContent=fmt(items.length)+' collected · '+fmt(items.length-audit.distinct)+' repeat copies · '+audit.reserve.size+' test items held out · '+fmt(eligible.length)+' eligible. '+audit.short.size+' original rows have three words or fewer.';
+ $('date-audit').textContent=fmt(meta.audit.matched_dates)+' review dates from '+meta.audit.workbook+'. '+meta.audit.relative_dates_excluded+' relative dates appear as Not available.';
+ $('sources').className='';$('sources').innerHTML=bars(countBy(items,'source'),items.length)+'<p class="tagline">App stores account for '+ratio(sum(items,x=>['App Store','Google Play'].includes(x.source)),items.length)+'. Separate results by source before interpreting a pattern.</p>';
+ $('source-filter').innerHTML='<option value="">All sources</option>'+sources.map(s=>'<option>'+esc(s)+'</option>').join('');
+ if(records.size&&[...records.keys()].every(id=>sampleIDs.has(id)))$('answers-scope').value='sample';
+ ready=true;render();
+ }catch(e){ready=false;status('answer-status','Saved feedback could not load. Check the data files and reload. '+e.message,true);$('answer-status').className='notice warn';status('overview-status',e.message+' Use HTTPS or localhost and check the three JSON files.',true)}
+}
+
+function csv(t){
+ const rows=[[]];let v='',quoted=false;
+ for(let i=0;i<t.length;i++){
+  const c=t[i];
+  if(quoted){if(c==='"'){if(t[i+1]==='"'){v+='"';i++}else quoted=false}else v+=c}
+  else if(c==='"')quoted=true;
+  else if(c===','){rows[rows.length-1].push(v);v=''}
+  else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;rows[rows.length-1].push(v);v='';rows.push([])}else v+=c
+ }
+ if(quoted)throw Error('Incomplete CSV. Save the selected tab as UTF-8 CSV.');
+ rows[rows.length-1].push(v);return rows
+}
+const cleanText=t=>String(t??'').replace(/\r\n?/g,'\n');
+function asObjects(rows,kind){
+ if(!Array.isArray(rows)||!rows.length)throw Error('Select the evaluation workbook with Input, Tuning and Blind. The AI review workbook cannot be scored.');
+ const [headers,...body]=rows,head=headers.map(h=>String(h||'').replace(/^\uFEFF/,'').trim().toLowerCase());
+ if(kind==='Tuning')for(const k of F){const at=head.indexOf('draft_'+k);if(at>=0)head[at]='your_'+k}
+ const req=['id','text','source',...(kind==='Input'?[]:F.map(f=>'your_'+f))];
+ if(req.some(k=>!head.includes(k))||new Set(head.filter(Boolean)).size!==head.filter(Boolean).length)throw Error('Check '+kind+' headers. Use the supplied workbook or an unchanged CSV export.');
+ const out=[];
+ for(const r of body){
+  const obj=Object.fromEntries(head.flatMap((h,i)=>h?[[h,cleanText(r[i])]]:[]));
+  if(!obj.id?.trim()){
+   if(obj.text?.trim()&&(kind==='Input'||out.length!==20))throw Error('Missing ID in '+kind+'.');continue
+  }
+  out.push(obj);
+ }
+ return out
+}
+async function verifyTab(rows,name,original=false){
+ const a=asObjects(rows,name),keys=a.map(x=>x.id);
+ if(new Set(keys).size!==a.length||!original&&new Set(a.map(x=>norm(x.text))).size!==a.length)throw Error('Duplicate ID or text on '+name+'.');
+ if(original&&a.length!==items.length)throw Error('Input row count differs from this release.');
+ let matches=0,complete=0;
+ for(const x of a){
+  const target=name==='Blind'?meta.externalBlind.find(v=>v.id===x.id):name==='Tuning'?meta.externalTuning.find(v=>v.id===x.id):byID.get(x.id);
+  if(target&&x.source===target.source&&(target.text===null?await digest(x.id+'\n'+x.text)===target.exact:cleanText(target.text)===x.text))matches++;
+  if(!original&&F.every(k=>LISTS[k].includes(x['your_'+k]?.trim())))complete++
+ }
+ if(name==='Blind'&&a.some(x=>meta.reserved.includes(x.id)||meta.externalTuning.some(t=>t.id===x.id)||meta.previousBlind.some(b=>b.id===x.id)))throw Error('The old Blind set was retired. Use the v5.2 workbook with IDs F01 to F20.');
+ if(matches!==a.length)throw Error(name+' has '+matches+' of '+a.length+' matching IDs and texts in the reserved set. Restore the original rows.');
+ if(!original&&(a.length!==20||await digest(keys.sort().join('\n'))!==meta.sets[name]))throw Error('This is not the reserved '+name+' set. Check the selected tab and original IDs.');
+ if(!original){
+ const order=meta.sets;
+ if(await digest(a.map(x=>x.id).join('\n'))!==order[name])throw Error(name+' rows are out of order. Restore the original ID order before copying D2 to G21.');
+}
+return {a,complete,report:name+' · '+matches+' / '+a.length+' ID, source and text matches'+(original?'':', '+complete+' with four valid labels')}
+}
+async function auditFile(file,kind){
+ if(file&&/blind[_ -]review/i.test(file.name))throw Error('The AI review is separate from independent labels. Choose the private engine workbook.');
+ if(!file||file.size>8000000)throw Error('Select an .xlsx or .csv file up to 8 MB.');
+ if(/\.xlsx$/i.test(file.name)){
+  if(!globalThis.readWorkbook)await new Promise((ok,no)=>{let el=document.createElement('script');el.src='workbook.js';el.onload=ok;el.onerror=()=>no(Error('Workbook reader missing. Check workbook.js or use CSV.'));document.head.appendChild(el)});
+  const w=await readWorkbook(await file.arrayBuffer());
+  const assistedFile=kind==='Tuning'||w.Audit?.some(row=>row[1]==='AI-assisted review')||/ai[_ -]assisted/i.test(file.name);
+  if(!w.Input&&!w.Tuning&&w.Blind){
+   if(kind!=='Blind')throw Error('This is the Blind worksheet. Select Blind or open the full v5.2 workbook for Tuning.');
+   const blind=await verifyTab(w.Blind,'Blind');
+   return {assisted:assistedFile,...blind,details:blind.report+'\nFresh external set F01 to F20. The reviewer notes stay private.'}
+  }
+  const input=await verifyTab(w.Input,'Input',true);
+  const tuning=await verifyTab(w.Tuning,'Tuning');
+  if(kind==='Tuning'&&w.Blind?.slice(1).some(row=>meta.retiredBlind.includes(row[0])||meta.previousBlind.some(b=>b.id===row[0])))return {assisted:!!assistedFile,...tuning,details:[input.report,tuning.report,'Legacy workbook. Use only Tuning. The previous Blind tab is retired.'].join('\n')};
+  const blind=await verifyTab(w.Blind,'Blind');
+  const ids=new Set(tuning.a.map(x=>x.id)),texts=new Set(tuning.a.map(x=>norm(x.text)));
+  if(blind.a.some(x=>ids.has(x.id)||texts.has(norm(x.text))))throw Error('The test sets overlap. Stop and review them.');
+  const assisted=!!assistedFile||(kind==='Tuning'&&!!w.Audit?.some(row=>row[1]==='Fresh Blind review'));
+  return {assisted,...(kind==='Tuning'?tuning:blind),details:[input.report,tuning.report,blind.report,'No overlap between test sets.'].join('\n')}
+ }
+ if(!/\.csv$/i.test(file.name))throw Error('Choose .xlsx or a UTF-8 CSV of one test tab.');
+ const chosen=await verifyTab(csv(await file.text()),kind);
+ return {...chosen,assisted:kind==='Tuning',details:chosen.report+'\nCSV checked against the reserved IDs for this release.'}
+}
+function score(trials){
+ return F.map(k=>{const subset=trials.filter(t=>t.human[k]),total=subset.length,valid=subset.filter(t=>t.engine&&t.engine[k]),correct=sum(valid,t=>t.human[k]===t.engine[k]);
+ return {field:k,correct,total,invalid:total-valid.length,agreement:total?correct/total:null}})
+}
+let checked=null,report=null;
+function resetValidation(){
+ checked=null;$('label-origin').disabled=false;$('label-origin').value='';$('validate').disabled=true;$('frozen').checked=false;$('blind-confirm').hidden=$('test-kind').value!=='Blind';
+ status('audit-status','');status('validation-status','');$('eval').innerHTML='';$('review-box').innerHTML='';$('export-paste').disabled=$('export-eval').disabled=true;report=null
+}
+$('csv-file').onchange=$('test-kind').onchange=resetValidation;
+$('audit-file').onclick=async()=>{
+ if(!ready||busy)return;
+ resetValidation();const kind=$('test-kind').value,file=$('csv-file').files[0];$('audit-file').disabled=true;
+ try{
+ status('audit-status','Reading the file locally…');const v=await auditFile(file,kind);
+ if(kind!==$('test-kind').value||file!==$('csv-file').files[0])return;
+ const good=v.complete===v.a.length;
+ status('audit-status',v.details+(good?'\nSelected set is ready.':'\nComplete all four dropdowns for each selected row before comparison.'),!good);
+ if(good){
+ const explicit=v.a.filter(x=>['Settled quickly','Settled late','Open past day 7'].includes(x.your_status)).length;
+ const groups=coverage(v.a.map(x=>({human:{delay_reason:x.your_delay_reason,status:x.your_status}})));
+ let note=v.details+'\n'+groups[0].total+' repayment reasons, '+groups[1].total+' recording gaps and '+groups[2].total+' with no reason stated.'+'\n'+kind+' · '+explicit+' / 20 labels establish a day-seven outcome.'+(explicit?'':' This set cannot test detection of missed deadlines.');
+ if(v.assisted){
+  $('label-origin').value='AI-assisted review';$('label-origin').disabled=true;
+  note+='\nAI-assisted labels are for Tuning only. Blind requires independently completed labels.';
+ }
+ const block=v.assisted&&kind==='Blind';
+ status('audit-status',note,block);
+ if(!block){checked={kind,a:v.a,assisted:v.assisted};$('validate').disabled=false}
+}else if(v.complete===0){
+ status('audit-status',v.details+'\nNo complete rows in '+kind+'. The fresh Blind sheet starts empty. Complete D2 to G21 by hand and save an Excel copy before running it.',true)
+}
+ if(kind==='Blind'&&read('blind-done',false)){
+ $('validate').disabled=true;status('validation-status','A Blind comparison was already completed in this browser. Use the saved evaluation.');
+ const prior=read('blind-report',null);if(prior){report=prior;showEval();if(prior.rows.some((x,i)=>x.id!==v.a[i]?.id))$('export-paste').disabled=true}
+ }
+ }catch(e){status('audit-status',e.message,true)}finally{$('audit-file').disabled=false}
+};
+function coverage(trials){
+ const named=trials.filter(x=>x.human.delay_reason!=='None stated'&&x.human.delay_reason!=='Paid but not recorded');
+ const records=trials.filter(x=>x.human.delay_reason==='Paid but not recorded');
+ const none=trials.filter(x=>x.human.delay_reason==='None stated');
+ const timed=trials.filter(x=>['Settled quickly','Settled late','Open past day 7'].includes(x.human.status));
+ return [['Stated repayment reason',named,'delay_reason'],['Recording only',records,'delay_reason'],['None stated',none,'delay_reason'],['Known day-seven outcome',timed,'status']].map(([name,rows,k])=>({name,total:rows.length,matched:rows.filter(x=>x.engine?.[k]===x.human[k]).length}));
+}
+function showEval(){
+ const tried=report.rows,misses=tried.flatMap((r,i)=>F.flatMap(k=>r.human[k]!==r.engine?.[k]?[[r.id,NAMES[k],r.human[k],r.engine?.[k]||'Invalid or missing']]:[]));
+ $('eval').innerHTML='<h3>'+esc(report.kind)+' agreement</h3><p>'+esc(report.origin||'Label source unverified')+'</p><p>Invalid outputs count as misses. Each field has its own denominator.</p>'+table(['Field','Matched / checked','Invalid'],report.scores.map(s=>[NAMES[s.field],ratio(s.correct,s.total),s.invalid]))+'<h3>What did the test cover?</h3>'+table(['Reference group','Rows','Exact matches'],coverage(tried).map(q=>[q.name,q.total,q.total?ratio(q.matched,q.total):'No examples']))+'<p class="tagline">Always answering None stated would match '+coverage(tried)[2].total+' of '+tried.length+' delay labels. Check whether the engine identifies explicit reasons. Missing records are separate. These counts cannot estimate a settlement rate.</p><h3>Disagreements</h3>'+(misses.length?table(['ID','Field','Yours','Engine'],misses):empty('No disagreements in this run.'));
+ $('review-box').innerHTML=tried.map((x,i)=>'<details><summary>'+esc(x.id)+' · '+(F.every(k=>x.engine?.[k]===x.human[k])?'All four match':'Review difference')+'</summary><p>'+esc(checked?.a.find(z=>z.id===x.id)?.text||'Reopen your private workbook for the original text.')+'</p>'+(x.engine?facts(x.engine):empty('Missing model output.'))+'<label class="field">Your decision and reason<textarea data-i="'+i+'">'+esc(x.decision)+'</textarea></label></details>').join('');
+ $('export-paste').disabled=$('export-eval').disabled=false
+}
+$('review-box').addEventListener('input',e=>{const r=report?.rows[e.target.dataset.i];if(r){r.decision=e.target.value;try{write(report.kind.toLowerCase()+'-report',report)}catch(err){status('validation-status',err.message,true)}}});
+$('export-paste').onclick=()=>{
+ if(!report)return;
+ const lines=report.rows.map(x=>F.map(k=>LISTS[k].includes(x.engine?.[k])?x.engine[k]:'Invalid').join('\t')).join('\r\n');
+ download(report.kind+'-H2-K21.tsv',lines,true);
+};
+$('export-eval').onclick=()=>{if(report)download('evaluation-'+report.kind.toLowerCase()+'.json',report)};
+function freezeData(){
+ const t=read('tuning-report',null);
+ if(!t||t.kind!=='Tuning'||t.dataset!==DATASET||t.rows?.length!==20||read('tuning-partial',null)||!t.rows.every(r=>r.meta?.prompt_sha256===PROMPT_HASH&&r.meta.model_version&&stamps(r.meta)===t.run))throw Error('Complete all four Tuning batches with a reported model version first.');
+ const model=t.rows[0].meta.model_requested;
+ if(/latest/i.test(model))throw Error('Set GEMINI_MODEL to a fixed model in Vercel and repeat Tuning before freezing.');
+ return {dataset:DATASET,prompt:PROMPT_HASH,run:t.run,model,completed:t.completed,rule:'v5.2',blindSet:meta.sets.Blind};
+}
+function checkFreeze(cfg){
+ const saved=read('freeze',null);
+ if(!saved||JSON.stringify(saved)!==JSON.stringify(freezeData()))throw Error('Complete and freeze reviewed Tuning in this browser before Blind.');
+ if(cfg.model_requested!==saved.model||cfg.prompt_sha256!==saved.prompt)throw Error('The configuration changed after Tuning. Stop before Blind.');
+ return saved
+}
+$('freeze-engine').onclick=async()=>{
+ if(busy)return;
+ try{
+ if(read('blind-partial',null)||read('blind-done',false))throw Error('Blind already started. Keep the original settings.');
+ const lock=freezeData();busy=true;
+ const cfg=await serverConfig();if(cfg.model_requested!==lock.model)throw Error('The server model changed. Repeat Tuning first.');
+ write('freeze',lock);status('freeze-status','Frozen in this browser · '+lock.model+' · '+lock.prompt.slice(0,12));
+ }catch(e){status('freeze-status',e.message,true)}finally{busy=false}
+};
+if(read('freeze',null))status('freeze-status','Saved freeze in this browser. Settings will be checked again before Blind.');
+$('validate').onclick=async()=>{
+ if(!checked||busy)return;
+ const {kind,a}=checked,blind=kind==='Blind',origin=$('label-origin').value;
+ if(!['Independent human labels','AI-assisted review'].includes(origin))return status('validation-status','Choose how the labels were created before comparing.',true);
+ if(checked.assisted&&(blind||origin!=='AI-assisted review'))return status('validation-status','This copy is for AI-assisted Tuning only.',true);
+ if(!blind&&(read('blind-partial',null)||read('blind-done',false)))return status('validation-status','Blind has started. Do not tune on its results.',true);
+ if(blind&&origin!=='Independent human labels')return status('validation-status','An AI-assisted review cannot be used as an independent Blind test. Use a reviewer who has not seen the suggestions.',true);
+ if(blind&&(!$('frozen').checked||read('blind-done',false)))return status('validation-status','Confirm the prompt is frozen. Only one completed Blind comparison is allowed here.',true);
+ busy=true;for(const k of ['validate','test-kind','csv-file','audit-file','label-origin'])$(k).disabled=true;
+ let complete=false;
+ try{
+ const cfg=await serverConfig();
+ const lock=blind?checkFreeze(cfg):null;
+ if(!blind){write('freeze',null);status('freeze-status','Review the latest Tuning results before freezing.')}
+ const human=a.map(x=>({id:x.id,labels:Object.fromEntries(F.map(k=>[k,x['your_'+k].trim()]))}));
+ const key=await digest(JSON.stringify([cfg.prompt_sha256,cfg.model_requested,origin,human]));
+ const checkpoint=kind.toLowerCase()+'-partial';let progress=read(checkpoint,null);if(!blind&&progress?.key!==key)progress=null;
+ if(progress&&progress.key!==key)throw Error('Blind was started with different labels or a different configuration. Do not rerun it to tune the prompt.');
+ progress=progress||{key,rows:[],stamp:''};
+ write(checkpoint,progress);
+ for(let i=progress.rows.length;i<a.length;i+=5){
+ status('validation-status',kind+' · '+i+' of '+a.length+' checked. Keep this tab open.');
+ const b=a.slice(i,i+5),res=await call(b,'',true);
+ if(lock&&stamps(res.meta)!==lock.run)throw Error('The returned model version differs from frozen Tuning. Blind scoring stopped.');
+ if(cfg.model_requested!==res.meta.model_requested||progress.stamp&&progress.stamp!==stamps(res.meta))throw Error('Model version changed. Scores cannot be combined.');
+ progress.stamp=stamps(res.meta);
+ for(let j=0;j<b.length;j++){
+ const x=b[j],r=res.results.find(v=>v.id===x.id);
+ progress.rows.push({id:x.id,human:human[i+j].labels,engine:r&&!r.error?r:null,decision:'',meta:res.meta})
+ }
+ write(checkpoint,progress);
+ if(i+5<a.length)await sleep(13000)
+ }
+ report={kind,origin,reference_set:meta.sets[kind],scope:blind?'Targeted v5.2 test of 20 public Reddit excerpts from 20 threads outside Input':'Tuning only',freeze:lock,dataset:DATASET,run:progress.stamp,completed:new Date().toISOString(),scores:score(progress.rows),coverage:coverage(progress.rows),rows:progress.rows};
+ showEval();write(kind.toLowerCase()+'-report',report);if(blind)write('blind-done',true);write(checkpoint,null);complete=true;status('validation-status','Comparison finished. Record your decisions, then download the evaluation. Keep it private.')
+ }catch(e){status('validation-status',e.message,true)}
+ finally{busy=false;for(const k of ['test-kind','csv-file','audit-file','label-origin'])$(k).disabled=false;$('label-origin').disabled=!!checked?.assisted;$('validate').disabled=blind&&complete}
+};
+$('confidence-rule').textContent=confidenceBands.slice().reverse().map(([n,k],i)=>strengthLabels[i+1]+' requires at least '+n+' distinct comments from '+k+(k===1?' source':' sources')).join('. ')+'. Below the first threshold we show “Not enough evidence”.';
+tab('opening');resetValidation();init();
+
+</script></body></html>
