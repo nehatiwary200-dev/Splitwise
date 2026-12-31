@@ -1,5 +1,5 @@
 'use strict';
-const PROMPT_VERSION = 'v4.1';
+const PROMPT_VERSION = 'v4.2';
 const LISTS = {
  topic: ['Recording a payment','Paying or transferring money','Balance unclear or wrong','Friends paying back','Reminders and notifications','Price or limits or ads','Other app issues','Praise only','Too vague to tell'],
  delay_reason: ['Waiting to offset or batch','Forgot or put off','Amount doubted or disputed','Awkward to ask','Refused or ignored','Cannot pay yet','Payment or transfer problem','Paid but not recorded','Other or new reason','None stated'],
@@ -20,7 +20,7 @@ const DETAILS={
  unmet_need:'An explicitly expressed unmet need. Never propose a feature yourself.',
  fast_reason:'What helped the group settle quickly.',
  last_payer:'How the final payer is described. No names or contact details.',
- timing_quote:'Evidence about when the last share was paid or how long a share remained unpaid, relative to adding the bill.',
+ timing_quote:'Exact words about payment timing. If any share is unpaid, copy the words that say so, even when no date or duration is given. If all shares were paid, copy the words about when the last one was paid. Use Unknown only when the comment says neither.',
  record_quote:'Evidence that an actual repayment was or was not recorded.'
 };
 const PROMPT=[
