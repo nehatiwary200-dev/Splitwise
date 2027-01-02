@@ -163,7 +163,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 <div class="card shelf"><h2>What people described</h2><p class="tagline">Coverage shows how many first-hand accounts state each detail. Expand a row to inspect the exact words. A missing detail stays Unknown.</p><div id="details"></div></div>
 <div class="grid" style="margin-top:18px"><article class="card"><h2>Topics by rating</h2><p class="muted">Compare 1–2 and 4–5 star reviews. Unrated items and 3-star reviews are excluded.</p><div id="rating-table"></div></article>
 <article class="card"><h2>Evidence by delay reason</h2><p class="muted">An exact text match confirms the wording. Check whether it supports the reason.</p><div id="quotes"></div></article></div>
-<div class="card" style="margin-top:18px"><h2>Opportunity comparison</h2><p class="muted">The first columns show evidence. The last four columns are your judgments. Expand a reason below to change them. Your decisions stay editable in this browser. Export a copy before clearing browser storage. Keep payment and record issues separate.</p><p class="notice warn">The product cannot send automated reminders or nudges to debtors, offer rewards or use gamification, or change payments or UPI.</p><div id="opportunity-grid"></div><div id="opportunities"></div><button class="btn secondary" id="export-notes" style="margin-top:12px">Download research notes</button> <button class="btn secondary" id="evidence-export">Download private evidence log</button><p class="tagline">The log contains local evaluation results, decisions, counts and limitations. Keep it outside Git and remove personal details before sharing.</p></div>
+<div class="card" style="margin-top:18px"><h2>Opportunity comparison</h2><p class="muted">The first columns show evidence. The last four columns are researcher judgments. Starting values were drafted with AI for the researcher to review. Expand a reason below to change them. Your decisions stay editable in this browser. Export a copy before clearing browser storage. Keep payment and record issues separate.</p><p class="notice warn">The product cannot send automated reminders or nudges to debtors, offer rewards or use gamification, or change payments or UPI.</p><div id="opportunity-grid"></div><div id="opportunities"></div><button class="btn secondary" id="export-notes" style="margin-top:12px">Download research notes</button> <button class="btn secondary" id="evidence-export">Download private evidence log</button><p class="tagline">The log contains local evaluation results, decisions, counts and limitations. Keep it outside Git and remove personal details before sharing.</p></div>
 <div class="card" style="margin-top:18px"><h2>Expense journey</h2><p class="muted">Counts of manually checked comments with an exact supporting quote. Unknown means no confirmed annotation yet.</p><div id="journey" class="journey"></div>
 <details style="margin-top:14px"><summary>Add a manual evidence note</summary><label class="field">Item ID<input id="note-id" placeholder="Source item ID"></label><label class="field">Stage<select id="note-stage"><option>Added</option><option>Checked</option><option>Agreed</option><option>Paid</option><option>Recorded</option></select></label><label class="field">Exact quote from that item<textarea id="note-quote" maxlength="300"></textarea></label><button class="btn" id="save-note">Save checked evidence</button><p id="note-status" class="status" role="status"></p><div id="manual-notes"></div></details></div>
 <div class="card shelf"><h2>How it works and its limits</h2>
@@ -327,9 +327,17 @@ function displayQuotes(list,key='quote',limit=10){
  return list.slice(0,limit).map(r=>'<p><span class="chip">'+esc(r.id)+'</span> '+esc(r[key])+' <small>'+esc(r.source)+'</small></p>').join('')+(list.length>limit?'<p class="tagline">First '+limit+' shown. Download results for all rows.</p>':'')
 }
 let overviewGroups=[],overviewSize=0;
+// Starting judgments: drafted with AI, to be reviewed by the researcher. Browser edits override them.
+const DEFAULT_JUDGMENTS={
+ 'Forgot or put off':{impact:'Unclear',influence:'Partly',constraints:'Yes',decision:'Investigate',why:'The one review example did not hold up on reading. This comes from interviews and the survey.'},
+ 'Paid but not recorded':{impact:'Record accuracy only',influence:'Yes',constraints:'Yes',decision:'Defer',why:'Only one example. It does not show a late payment.'}
+};
+const REVIEW_NOTES={YT165:'Reviewer note: label rejected. In the full comment, forgetting to share a bill is used as an excuse not to pay another cost. It does not show that someone forgot to pay.'};
+const reviewNote=id=>REVIEW_NOTES[id]?'<p class="notice warn">'+esc(REVIEW_NOTES[id])+'</p>':'';
+const judgmentFor=name=>({...DEFAULT_JUDGMENTS[name],...judgments[name]});
 function opportunityTable(){
  $('opportunity-grid').innerHTML=overviewGroups.length?table(['Opportunity','First-hand / total','Sources','Day 7 missed / accounts','Example and ID','Your impact','Your influence','Within rules?','Your decision'],overviewGroups.map(([name,a])=>{
-  const j=judgments[name]||{},e=a[0],r=name==='Paid but not recorded';
+  const j=judgmentFor(name),e=a[0],r=name==='Paid but not recorded';
   return [name,ratio(a.length,overviewSize),countBy(a,'source').map(([s,n])=>s+' '+n).join(' · '),ratio(sum(a,late),a.length),e.id+' · '+(r?e.record_quote:e.quote),...[j.impact,j.influence,j.constraints,j.decision].map(v=>v||'Not reviewed')];
  })):''
 }
@@ -337,12 +345,12 @@ function compare(people,why,gaps){
  const groups=[...countBy(why,'delay_reason').map(([name])=>[name,why.filter(x=>x.delay_reason===name)]),...(gaps.length?[['Paid but not recorded',gaps]]:[])];
  overviewGroups=groups;overviewSize=people.length;opportunityTable();
  $('opportunities').innerHTML=groups.map(([name,a])=>{
-  const j=judgments[name]||{},record=name==='Paid but not recorded',n=sum(a,late);
+  const j=judgmentFor(name),record=name==='Paid but not recorded',n=sum(a,late);
   const select=(k,title,vals)=>'<label class="field">'+title+'<select class="judge" data-group="'+esc(name)+'" data-k="'+k+'">'+['Not reviewed',...vals].map(t=>'<option'+(j[k]===t?' selected':'')+'>'+t+'</option>').join('')+'</select></label>';
   const field=(k,title)=>'<label class="field">'+title+'<textarea class="judge" rows="2" data-group="'+esc(name)+'" data-k="'+k+'">'+esc(j[k]||'')+'</textarea></label>';
   const source=countBy(a,'source').map(([s,v])=>s+' '+v).join(' · ');
-  return '<article class="sep"><h3>'+esc(name)+'</h3><p><b>'+ratio(a.length,people.length)+'</b> of first-hand accounts · '+esc(source)+'</p><p>'+(record?'Record issue only. Any missed deadline needs independent timing evidence. ':'')+'Missed day 7 in '+n+' of '+a.length+' accounts. '+sum(a,r=>r.status==='Settled quickly')+' describe on-time payment. '+sum(a,r=>['Still open','Unknown'].includes(r.status))+' have uncertain timing. A shared account cannot prove what caused the missed deadline.</p>'+displayQuotes(a,record?'record_quote':'quote',1)+'<details><summary>Your judgment · '+esc(j.influence||'Not reviewed')+'</summary><div class="subgrid">'+select('impact','What could change?',['Actual payment','Record accuracy only','Both','Unclear'])+select('influence','Can Splitwise influence it?',['Yes','Partly','No','Unclear'])+select('constraints','Within the project rules?',['Yes','No','Unclear'])+select('decision','Research decision',['Investigate','Prioritise','Defer','Reject'])+field('why','How could it affect day seven?')+field('check','Supporting or conflicting interview evidence')+'</div></details></article>'
- }).join('')||empty('No supported opportunities yet. Research judgments are never generated by AI.');
+  return '<article class="sep"><h3>'+esc(name)+'</h3><p><b>'+ratio(a.length,people.length)+'</b> of first-hand accounts · '+esc(source)+'</p><p>'+(record?'Record issue only. Any missed deadline needs independent timing evidence. ':'')+'Missed day 7 in '+n+' of '+a.length+' accounts. '+sum(a,r=>r.status==='Settled quickly')+' describe on-time payment. '+sum(a,r=>['Still open','Unknown'].includes(r.status))+' have uncertain timing. A shared account cannot prove what caused the missed deadline.</p>'+displayQuotes(a,record?'record_quote':'quote',1)+a.slice(0,1).map(r=>reviewNote(r.id)).join('')+'<details><summary>Your judgment · '+esc(j.influence||'Not reviewed')+'</summary><div class="subgrid">'+select('impact','What could change?',['Actual payment','Record accuracy only','Both','Unclear'])+select('influence','Can Splitwise influence it?',['Yes','Partly','No','Unclear'])+select('constraints','Within the project rules?',['Yes','No','Unclear'])+select('decision','Research decision',['Investigate','Prioritise','Defer','Reject'])+field('why','How could it affect day seven?')+field('check','Supporting or conflicting interview evidence')+'</div></details></article>'
+ }).join('')||empty('No supported opportunities yet. Research judgments need a human review.');
 }
 $('opportunities').addEventListener('input',e=>{const {group,k}=e.target.dataset;if(!group||!k)return;judgments[group]={...judgments[group],[k]:e.target.value};if(e.target.tagName==='SELECT'){opportunityTable();if(k==='influence')e.target.closest('details').querySelector('summary').textContent='Your judgment · '+e.target.value}try{write('judgments',judgments)}catch(err){status('overview-status',err.message,true)}});
 function progress(){const pool=runPool(),n=sum(pool,x=>records.has(x.id)),total=pool.length;$('progress-fill').style.width=(total?100*n/total:0)+'%';$('progress-label').textContent=fmt(n)+' of '+fmt(total)+' unique research comments analysed. '+sum(pool,x=>!records.has(x.id)&&!!failures[x.id])+' failed in this selection.'}
@@ -527,7 +535,7 @@ function renderPart(p){
   const examples=groups.slice(0,5).map(([,a])=>a[0]);
   if(examples.length===1&&p.entries.length>1)examples.push(p.entries[1]);
   detail+='<details><summary>Exact excerpts · '+fmt(examples.length)+' of '+fmt(has)+'</summary>'+examples.map(({r,q,also,category})=>
-    '<div class="answer-quote"><b>'+esc(r.id)+'</b> · '+esc(r.source)+(category?' · '+esc(category):'')+'<blockquote>'+esc(q)+'</blockquote>'+
+    '<div class="answer-quote"><b>'+esc(r.id)+'</b> · '+esc(r.source)+(category?' · '+esc(category):'')+'<blockquote>'+esc(q)+'</blockquote>'+reviewNote(r.id)+
     (also&&also!==q&&r.text.includes(also)?'<blockquote>'+esc(also)+'</blockquote>':'')+'</div>').join('')+'</details>'
  }
  return '<div class="answer-part"><div class="part-head"><span>'+esc(p.label)+'</span><strong>'+fmt(p.entries.length)+' / '+fmt(p.base)+'</strong></div>'+detail+'</div>'
@@ -552,7 +560,7 @@ function renderAnswerCard(c,i){
  return '<article class="card answer-card" data-answer="'+(i+1)+'"><div class="answer-top"><span class="tag">Question '+String(i+1).padStart(2,'0')+'</span><span class="chip confidence" data-level="'+c.level+'">Confidence · '+strengthLabels[c.level]+'</span></div><h3>'+esc(c.title)+'</h3>'+
  '<p class="evidence-count"><strong>'+fmt(available)+' / '+fmt(c.base.length)+'</strong> '+esc(c.unit)+' with relevant evidence</p>'+
  (finding?'<p class="claim">'+esc(finding)+'</p>':'')+
- (first?'<div class="lead-quote"><blockquote>'+esc(first.q)+'</blockquote><small>'+esc(first.r.id)+' · '+esc(first.r.source)+'</small></div>':'')+
+ (first?'<div class="lead-quote"><blockquote>'+esc(first.q)+'</blockquote><small>'+esc(first.r.id)+' · '+esc(first.r.source)+'</small>'+reviewNote(first.r.id)+'</div>':'')+
  c.parts.map(renderPart).join('')+
  '<p class="tagline sources-line"><b>Sources</b> · '+sourceLine(c.used,c.base)+'</p>'+
  (first?'':'<p class="tagline">No verified excerpt or source ID to show.</p>')+
